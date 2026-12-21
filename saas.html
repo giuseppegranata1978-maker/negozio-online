@@ -197,7 +197,7 @@ function enter(){
 }
 function logout(){localStorage.removeItem("saasShop");location.reload();}
 function showView(name,btn){
-  ["home","products","orders","stats","plan"].forEach(v=>document.getElementById("view-"+v).classList.toggle("hidden",v!==name));
+  ["home","products","orders","stats","suppliers","marketing","plan"].forEach(v=>document.getElementById("view-"+v).classList.toggle("hidden",v!==name));
   document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
   if(btn)btn.classList.add("active");
 }
