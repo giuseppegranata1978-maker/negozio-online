@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://giuseppegranata1978-maker.github.io/negozio-online/sitemap.xml
