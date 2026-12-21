@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CasaConvenienza — Negozio online e SaaS per negozi</title>
-<meta name="description" content="Arredamento, cucine, elettrodomestici e articoli di bellezza a prezzi convenienti. E un SaaS semplice per i negozi che vogliono vendere online.">
+<meta name="description" content="Arredamento, cucine, elettrodomestici, bellezza, abbigliamento, elettronica e prodotti per bambini a prezzi convenienti. E un SaaS semplice per i negozi che vogliono vendere online.">
 <style>
   :root{
     --bg:#fff8f0; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
@@ -43,7 +43,7 @@
   .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
   h2.title{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em}
   .sub{color:var(--muted)}
-  .cats{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
+  .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
   .cat{background:var(--card);border-radius:var(--radius);padding:20px 12px;text-align:center;font-weight:800;box-shadow:0 4px 16px rgba(20,33,61,.07);cursor:pointer;border:2px solid transparent}
   .cat:hover,.cat.active{border-color:var(--brand)}
   .cat .ico{font-size:2rem;display:block;margin-bottom:8px}
@@ -113,7 +113,7 @@
     <div>
       <span class="eyebrow">Offerte casa fino al 40% in meno</span>
       <h1>La casa che vuoi, <em>al prezzo che puoi.</em></h1>
-      <p class="lead">Cucine, soggiorni, camere, elettrodomestici e articoli di bellezza selezionati, con consegna a domicilio e assistenza vera. Ordina online e paga come preferisci.</p>
+      <p class="lead">Cucine, soggiorni, camere, elettrodomestici, bellezza, abbigliamento, elettronica e prodotti per bambini selezionati, con consegna a domicilio e assistenza vera. Ordina online e paga come preferisci.</p>
       <div class="cta">
         <a class="btn primary" href="#catalogo">Vedi il catalogo</a>
         <a class="btn ghost" href="#saas">Hai un negozio? Scopri il SaaS</a>
@@ -214,7 +214,10 @@ const categories = [
   {id:"camera", name:"Camera", icon:"🛏️"},
   {id:"bagno", name:"Bagno", icon:"🛁"},
   {id:"elettrodomestici", name:"Elettrodomestici", icon:"🔌"},
-  {id:"bellezza", name:"Bellezza", icon:"💄"}
+  {id:"bellezza", name:"Bellezza", icon:"💄"},
+  {id:"abbigliamento", name:"Abbigliamento", icon:"👕"},
+  {id:"elettronica", name:"Elettronica", icon:"📱"},
+  {id:"bambini", name:"Bambini", icon:"🧸"}
 ];
 
 const products = [
@@ -237,7 +240,25 @@ const products = [
   {id:17,name:"Profumo uomo 50 ml",cat:"bellezza",icon:"🌿",desc:"Fragranza fresca e legnosa per ogni giorno.",price:29.90,old:49.90,pop:86},
   {id:18,name:"Kit make-up essenziale",cat:"bellezza",icon:"💄",desc:"Fondotinta, mascara, rossetto e palette occhi.",price:24.90,old:44.90,pop:91},
   {id:19,name:"Shampoo e balsamo riparatori",cat:"bellezza",icon:"🫧",desc:"Per capelli secchi e danneggiati, 250 ml ciascuno.",price:12.90,old:21.90,pop:85},
-  {id:20,name:"Asciugacapelli professionale",cat:"bellezza",icon:"💨",desc:"2200 W, 3 temperature e beccuccio concentratore.",price:34.90,old:59.90,pop:88}
+  {id:20,name:"Asciugacapelli professionale",cat:"bellezza",icon:"💨",desc:"2200 W, 3 temperature e beccuccio concentratore.",price:34.90,old:59.90,pop:88},
+  {id:21,name:"Felpa con cappuccio unisex",cat:"abbigliamento",icon:"👕",desc:"Cotone felpato, taglie S-XXL, vari colori.",price:24.90,old:44.90,pop:90},
+  {id:22,name:"Jeans slim uomo",cat:"abbigliamento",icon:"👖",desc:"Denim elasticizzato, vestibilità moderna.",price:34.90,old:59.90,pop:87},
+  {id:23,name:"Abito donna estivo",cat:"abbigliamento",icon:"👗",desc:"Leggero e traspirante, taglie S-XL.",price:29.90,old:54.90,pop:89},
+  {id:24,name:"Sneakers casual",cat:"abbigliamento",icon:"👟",desc:"Suola comoda, numeri dal 36 al 46.",price:44.90,old:79.90,pop:93},
+  {id:25,name:"Giacca invernale imbottita",cat:"abbigliamento",icon:"🧥",desc:"Calda e impermeabile, con cappuccio removibile.",price:59.90,old:109.90,pop:85},
+  {id:26,name:"Set 3 t-shirt basic",cat:"abbigliamento",icon:"👚",desc:"Cotone biologico, bianco nero e grigio.",price:19.90,old:34.90,pop:84},
+  {id:27,name:"Smartphone 128 GB",cat:"elettronica",icon:"📱",desc:"Display 6,5 pollici, doppia fotocamera, 5G.",price:199,old:299,pop:97},
+  {id:28,name:"Auricolari wireless Bluetooth",cat:"elettronica",icon:"🎧",desc:"Cancellazione del rumore e custodia di ricarica.",price:39.90,old:79.90,pop:95},
+  {id:29,name:"Smartwatch con GPS",cat:"elettronica",icon:"⌚",desc:"Battito, sonno, notifiche e chiamate.",price:69.90,old:129.90,pop:91},
+  {id:30,name:"TV LED 43 pollici 4K",cat:"elettronica",icon:"📺",desc:"Smart TV con app streaming integrate.",price:299,old:449,pop:90},
+  {id:31,name:"Notebook 15,6 pollici",cat:"elettronica",icon:"💻",desc:"16 GB RAM, SSD 512 GB, ideale per lavoro e studio.",price:499,old:699,pop:88},
+  {id:32,name:"Console giochi con controller",cat:"elettronica",icon:"🎮",desc:"Grafica 4K e controller wireless incluso.",price:399,old:499,pop:94},
+  {id:33,name:"Passeggino leggero pieghevole",cat:"bambini",icon:"👶",desc:"Chiusura con una mano, da 0 a 22 kg.",price:129,old:199,pop:89},
+  {id:34,name:"Set body neonato 5 pezzi",cat:"bambini",icon:"🍼",desc:"Cotone morbido, taglie 0-24 mesi.",price:19.90,old:34.90,pop:86},
+  {id:35,name:"Gioco educativo in legno",cat:"bambini",icon:"🧩",desc:"Forme e colori, materiali sicuri e atossici.",price:16.90,old:29.90,pop:83},
+  {id:36,name:"Peluche gigante 80 cm",cat:"bambini",icon:"🧸",desc:"Morbidissimo e lavabile, vari animali.",price:24.90,old:44.90,pop:90},
+  {id:37,name:"Zaino scuola con astuccio",cat:"bambini",icon:"🎒",desc:"Scomparti multipli e bretelle imbottite.",price:29.90,old:49.90,pop:87},
+  {id:38,name:"Bicicletta bambino 16 pollici",cat:"bambini",icon:"🚲",desc:"Rotelle removibili e casco incluso.",price:99,old:159,pop:85}
 ];
 
 let activeCat = "tutti";
