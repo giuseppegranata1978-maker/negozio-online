@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CasaConvenienza SaaS — Dashboard negozio</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--muted:#6b7280;--brand:#e8590c;--brand2:#f59f00;--dark:#14213d;--ok:#2b8a3e;--radius:18px;--shadow:0 10px 30px rgba(20,33,61,.10)}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+  a{color:inherit;text-decoration:none}
+  .hidden{display:none!important}
+  /* Login */
+  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(150deg,var(--dark),#274690)}
+  .login{background:#fff;border-radius:26px;padding:34px;width:min(430px,100%);box-shadow:var(--shadow)}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem}
+  .logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff}
+  .logo span{color:var(--brand)}
+  .login h1{font-size:1.7rem;margin:18px 0 6px;letter-spacing:-.02em}
+  .sub{color:var(--muted)}
+  label{display:block;font-weight:750;margin:16px 0 6px}
+  input,select{width:100%;padding:13px 15px;border:1px solid #dfe3ea;border-radius:12px;font-size:1rem;background:#fff}
+  .btn{display:inline-block;border:0;padding:13px 20px;border-radius:999px;font-weight:850;cursor:pointer;background:var(--brand);color:#fff}
+  .btn.dark{background:var(--dark)} .btn.ghost{background:#eef1f6;color:var(--ink)} .btn.small{padding:8px 14px;font-size:.9rem}
+  .login .btn{width:100%;margin-top:20px}
+  .demo{background:#fff3bf;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:.92rem}
+  /* App */
+  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+  aside{background:var(--dark);color:#dbe4ff;padding:24px 18px}
+  aside .logo{color:#fff;margin-bottom:28px}
+  .menu{display:grid;gap:8px}
+  .menu button{border:0;background:transparent;color:#dbe4ff;text-align:left;padding:12px 14px;border-radius:12px;font-weight:750;cursor:pointer;font-size:1rem}
+  .menu button.active,.menu button:hover{background:rgba(255,255,255,.13);color:#fff}
+  main{padding:28px;max-width:1150px;width:100%;margin:0 auto}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+  h1.page{font-size:2rem;letter-spacing:-.03em}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
+  .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 5px 18px rgba(20,33,61,.07)}
+  .card .label{color:var(--muted);font-weight:700;font-size:.9rem}
+  .card .value{font-size:1.9rem;font-weight:950;margin:4px 0}
+  .up{color:var(--ok);font-weight:800}
+  .panel{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 5px 18px rgba(20,33,61,.07);margin-bottom:20px}
+  .panel h2{margin-bottom:14px}
+  table{width:100%;border-collapse:collapse}
+  th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eef1f6}
+  th{color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.04em}
+  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.82rem;background:#e7f5e9;color:var(--ok)}
+  .pill.wait{background:#fff3bf;color:#8a6100}.pill.ship{background:#e3ecff;color:#274690}
+  .form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;align-items:end}
+  .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;align-items:end;height:190px;padding-top:10px}
+  .bar-col{text-align:center;color:var(--muted);font-size:.85rem}
+  .bar{background:linear-gradient(180deg,var(--brand2),var(--brand));border-radius:10px 10px 0 0;margin:0 auto 8px;width:70%}
+  .plan-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+  @media(max-width:900px){
+    .app{grid-template-columns:1fr}
+    aside{padding:16px}.menu{grid-template-columns:repeat(3,1fr)}
+    .cards{grid-template-columns:repeat(2,1fr)}
+    .form-grid{grid-template-columns:1fr 1fr}
+    main{padding:18px} table{font-size:.92rem}
+  }
+  @media(max-width:540px){.cards{grid-template-columns:1fr}.menu{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div class="login-wrap" id="loginView">
+  <form class="login" onsubmit="login(event)">
+    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>Casa<span>Convenienza</span>&nbsp;SaaS</div>
+    <h1>Gestisci il tuo negozio online</h1>
+    <p class="sub">Catalogo, ordini, magazzino e statistiche in un’unica dashboard.</p>
+    <label for="shopName">Nome del negozio</label>
+    <input id="shopName" placeholder="Es. Negozio di Giuseppe" required>
+    <label for="email">Email</label>
+    <input id="email" type="email" placeholder="nome@email.it" required>
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="La tua password" required>
+    <button class="btn" type="submit">Entra nella dashboard</button>
+    <div class="demo"><strong>Versione dimostrativa:</strong> puoi entrare con qualsiasi email e password. I dati restano salvati solo su questo dispositivo.</div>
+    <p class="sub" style="margin-top:16px"><a href="index.html">← Torna al negozio</a></p>
+  </form>
+</div>
+
+<!-- APP -->
+<div class="app hidden" id="appView">
+  <aside>
+    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>Casa<span>Convenienza</span></div>
+    <nav class="menu">
+      <button data-view="home" class="active" onclick="showView('home',this)">📊 Panoramica</button>
+      <button data-view="products" onclick="showView('products',this)">🛍️ Prodotti</button>
+      <button data-view="orders" onclick="showView('orders',this)">🧾 Ordini</button>
+      <button data-view="stats" onclick="showView('stats',this)">📈 Statistiche</button>
+      <button data-view="plan" onclick="showView('plan',this)">💳 Piano</button>
+      <button onclick="logout()">↩️ Esci</button>
+    </nav>
+  </aside>
+
+  <main>
+    <div class="top">
+      <div><h1 class="page" id="hello">Ciao!</h1><p class="sub" id="shopLabel"></p></div>
+      <a class="btn dark" href="index.html">Vedi il negozio</a>
+    </div>
+
+    <section id="view-home">
+      <div class="cards">
+        <div class="card"><div class="label">Vendite questo mese</div><div class="value" id="kSales">0 €</div><span class="up">▲ 18% sul mese scorso</span></div>
+        <div class="card"><div class="label">Ordini</div><div class="value" id="kOrders">0</div><span class="up">▲ 12%</span></div>
+        <div class="card"><div class="label">Prodotti attivi</div><div class="value" id="kProducts">0</div><span class="sub">nel catalogo</span></div>
+        <div class="card"><div class="label">Clienti</div><div class="value">342</div><span class="up">▲ 9%</span></div>
+      </div>
+      <div class="panel"><h2>Ultimi ordini</h2><div id="homeOrders"></div></div>
+    </section>
+
+    <section id="view-products" class="hidden">
+      <div class="panel">
+        <h2>Aggiungi un prodotto</h2>
+        <form class="form-grid" onsubmit="addProduct(event)">
+          <div><label>Nome</label><input id="pName" placeholder="Es. Crema viso 50 ml" required></div>
+          <div><label>Prezzo €</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="14.90" required></div>
+          <div><label>Categoria</label>
+            <select id="pCat"><option>Cucine</option><option>Soggiorno</option><option>Camera</option><option>Bagno</option><option>Elettrodomestici</option><option selected>Bellezza</option><option>Abbigliamento</option><option>Elettronica</option><option>Bambini</option></select></div>
+          <div><label>Magazzino</label><input id="pStock" type="number" min="0" value="10" required></div>
+          <button class="btn" type="submit">Aggiungi</button>
+        </form>
+      </div>
+      <div class="panel"><h2>I tuoi prodotti</h2><div id="productTable"></div></div>
+    </section>
+
+    <section id="view-orders" class="hidden">
+      <div class="panel"><h2>Tutti gli ordini</h2><div id="orderTable"></div></div>
+    </section>
+
+    <section id="view-stats" class="hidden">
+      <div class="panel"><h2>Vendite ultimi 7 giorni</h2><div class="bars" id="bars"></div></div>
+      <div class="panel"><h2>Categorie più vendute</h2>
+        <table><tr><th>Categoria</th><th>Ordini</th><th>Incasso</th></tr>
+        <tr><td>Bellezza</td><td>86</td><td>1.842 €</td></tr>
+        <tr><td>Elettronica</td><td>54</td><td>4.310 €</td></tr>
+        <tr><td>Cucine</td><td>21</td><td>9.640 €</td></tr>
+        <tr><td>Abbigliamento</td><td>73</td><td>2.205 €</td></tr></table>
+      </div>
+    </section>
+
+    <section id="view-plan" class="hidden">
+      <div class="panel">
+        <div class="plan-row">
+          <div><h2>Piano Pro</h2><p class="sub">Prodotti illimitati, pagamenti con carta, magazzino e statistiche.</p></div>
+          <div style="font-size:2rem;font-weight:950">49 €<small>/mese</small></div>
+        </div>
+        <p style="margin-top:16px"><span class="pill">Prova gratuita attiva</span> <span class="sub">14 giorni, nessuna carta richiesta.</span></p>
+        <p style="margin-top:18px"><button class="btn" onclick="alert('Nella versione reale qui collegheremo il pagamento con carta.')">Attiva il piano Pro</button>
+        <button class="btn ghost" onclick="alert('Piano Base: 19 €/mese. Piano Business: 99 €/mese.')">Vedi altri piani</button></p>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const euro=n=>Number(n).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+let products=JSON.parse(localStorage.getItem("saasProducts")||"null")||[
+  {name:"Crema viso idratante 50 ml",price:14.90,cat:"Bellezza",stock:48},
+  {name:"Siero viso vitamina C 30 ml",price:19.90,cat:"Bellezza",stock:35},
+  {name:"Cucina componibile 180 cm",price:572.05,cat:"Cucine",stock:4},
+  {name:"Smartphone 128 GB",price:199,cat:"Elettronica",stock:12},
+  {name:"Felpa con cappuccio unisex",price:24.90,cat:"Abbigliamento",stock:60}
+];
+let orders=JSON.parse(localStorage.getItem("saasOrders")||"null")||[
+  {id:"#1042",customer:"Maria R.",item:"Crema viso + Siero vitamina C",total:34.80,status:"Nuovo"},
+  {id:"#1041",customer:"Luca B.",item:"Auricolari wireless",total:39.90,status:"Spedito"},
+  {id:"#1040",customer:"Anna S.",item:"Divano 3 posti",total:399,status:"Consegnato"},
+  {id:"#1039",customer:"Paolo M.",item:"Peluche gigante 80 cm",total:24.90,status:"Nuovo"}
+];
+function save(){localStorage.setItem("saasProducts",JSON.stringify(products));localStorage.setItem("saasOrders",JSON.stringify(orders));}
+function login(e){
+  e.preventDefault();
+  const shop=document.getElementById("shopName").value.trim();
+  localStorage.setItem("saasShop",shop);
+  enter();
+}
+function enter(){
+  const shop=localStorage.getItem("saasShop");
+  if(!shop)return;
+  document.getElementById("loginView").classList.add("hidden");
+  document.getElementById("appView").classList.remove("hidden");
+  document.getElementById("hello").textContent="Ciao, "+shop+"!";
+  document.getElementById("shopLabel").textContent="Dashboard del tuo negozio · Piano Pro in prova gratuita";
+  renderAll();
+}
+function logout(){localStorage.removeItem("saasShop");location.reload();}
+function showView(name,btn){
+  ["home","products","orders","stats","plan"].forEach(v=>document.getElementById("view-"+v).classList.toggle("hidden",v!==name));
+  document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
+  if(btn)btn.classList.add("active");
+}
+function statusPill(s){return `<span class="pill ${s==="Nuovo"?"wait":s==="Spedito"?"ship":""}">${s}</span>`;}
+function ordersHtml(list){
+  return `<table><tr><th>Ordine</th><th>Cliente</th><th>Prodotto</th><th>Totale</th><th>Stato</th><th></th></tr>`+
+  list.map((o,i)=>`<tr><td>${o.id}</td><td>${o.customer}</td><td>${o.item}</td><td>${euro(o.total)}</td><td>${statusPill(o.status)}</td>
+  <td><button class="btn ghost small" onclick="nextStatus(${orders.indexOf(o)})">Avanza</button></td></tr>`).join("")+`</table>`;
+}
+function nextStatus(i){
+  const flow=["Nuovo","Spedito","Consegnato"];
+  const cur=flow.indexOf(orders[i].status);
+  if(cur<2)orders[i].status=flow[cur+1];
+  save();renderAll();
+}
+function renderAll(){
+  document.getElementById("kProducts").textContent=products.length;
+  document.getElementById("kOrders").textContent=orders.length+124;
+  document.getElementById("kSales").textContent=euro(orders.reduce((s,o)=>s+o.total,0)+12480);
+  document.getElementById("homeOrders").innerHTML=ordersHtml(orders.slice(0,3));
+  document.getElementById("orderTable").innerHTML=ordersHtml(orders);
+  document.getElementById("productTable").innerHTML=
+    `<table><tr><th>Prodotto</th><th>Categoria</th><th>Prezzo</th><th>Magazzino</th><th></th></tr>`+
+    products.map((p,i)=>`<tr><td><strong>${p.name}</strong></td><td>${p.cat}</td><td>${euro(p.price)}</td><td>${p.stock}</td>
+    <td><button class="btn ghost small" onclick="removeProduct(${i})">Elimina</button></td></tr>`).join("")+`</table>`;
+  const days=[["Lun",420],["Mar",610],["Mer",540],["Gio",780],["Ven",920],["Sab",1150],["Dom",860]];
+  const max=Math.max(...days.map(d=>d[1]));
+  document.getElementById("bars").innerHTML=days.map(d=>
+    `<div class="bar-col"><div class="bar" style="height:${Math.round(d[1]/max*140)}px"></div>${d[0]}<br><strong>${euro(d[1])}</strong></div>`).join("");
+}
+function addProduct(e){
+  e.preventDefault();
+  products.unshift({
+    name:document.getElementById("pName").value.trim(),
+    price:parseFloat(document.getElementById("pPrice").value),
+    cat:document.getElementById("pCat").value,
+    stock:parseInt(document.getElementById("pStock").value,10)
+  });
+  e.target.reset();document.getElementById("pStock").value=10;
+  save();renderAll();
+  alert("Prodotto aggiunto al catalogo.");
+}
+function removeProduct(i){products.splice(i,1);save();renderAll();}
+enter();
+</script>
+</body>
+</html>
