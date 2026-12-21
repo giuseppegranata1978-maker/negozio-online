@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CasaConvenienza — Negozio online e SaaS per negozi</title>
-<meta name="description" content="Arredamento, cucine ed elettrodomestici a prezzi convenienti. E un SaaS semplice per i negozi che vogliono vendere online.">
+<meta name="description" content="Arredamento, cucine, elettrodomestici e articoli di bellezza a prezzi convenienti. E un SaaS semplice per i negozi che vogliono vendere online.">
 <style>
   :root{
     --bg:#fff8f0; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
@@ -43,7 +43,7 @@
   .section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
   h2.title{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em}
   .sub{color:var(--muted)}
-  .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+  .cats{display:grid;grid-template-columns:repeat(7,1fr);gap:14px}
   .cat{background:var(--card);border-radius:var(--radius);padding:20px 12px;text-align:center;font-weight:800;box-shadow:0 4px 16px rgba(20,33,61,.07);cursor:pointer;border:2px solid transparent}
   .cat:hover,.cat.active{border-color:var(--brand)}
   .cat .ico{font-size:2rem;display:block;margin-bottom:8px}
@@ -113,7 +113,7 @@
     <div>
       <span class="eyebrow">Offerte casa fino al 40% in meno</span>
       <h1>La casa che vuoi, <em>al prezzo che puoi.</em></h1>
-      <p class="lead">Cucine, soggiorni, camere ed elettrodomestici selezionati, con consegna a domicilio e assistenza vera. Ordina online e paga come preferisci.</p>
+      <p class="lead">Cucine, soggiorni, camere, elettrodomestici e articoli di bellezza selezionati, con consegna a domicilio e assistenza vera. Ordina online e paga come preferisci.</p>
       <div class="cta">
         <a class="btn primary" href="#catalogo">Vedi il catalogo</a>
         <a class="btn ghost" href="#saas">Hai un negozio? Scopri il SaaS</a>
@@ -142,7 +142,7 @@
       <div><h2 class="title" id="offerte">Catalogo e offerte speciali</h2><p class="sub">Prezzi di esempio: sostituiscili con i tuoi prodotti reali.</p></div>
     </div>
     <div class="toolbar">
-      <input id="search" type="search" placeholder="Cerca: cucina, divano, forno…" oninput="renderProducts()">
+      <input id="search" type="search" placeholder="Cerca: cucina, divano, forno, crema viso…" oninput="renderProducts()">
       <select id="sort" onchange="renderProducts()">
         <option value="pop">Più venduti</option>
         <option value="low">Prezzo crescente</option>
@@ -213,7 +213,8 @@ const categories = [
   {id:"soggiorno", name:"Soggiorno", icon:"🛋️"},
   {id:"camera", name:"Camera", icon:"🛏️"},
   {id:"bagno", name:"Bagno", icon:"🛁"},
-  {id:"elettrodomestici", name:"Elettrodomestici", icon:"🔌"}
+  {id:"elettrodomestici", name:"Elettrodomestici", icon:"🔌"},
+  {id:"bellezza", name:"Bellezza", icon:"💄"}
 ];
 
 const products = [
@@ -228,7 +229,15 @@ const products = [
   {id:9,name:"Piano cottura a gas 4 fuochi",cat:"elettrodomestici",icon:"♨️",desc:"Griglie in ghisa e accensione automatica.",price:89.90,old:139,pop:90},
   {id:10,name:"Frigorifero combinato No Frost",cat:"elettrodomestici",icon:"🧊",desc:"300 litri, silenzioso e a basso consumo.",price:429,old:599,pop:87},
   {id:11,name:"Tavolo allungabile + 4 sedie",cat:"soggiorno",icon:"🍽️",desc:"Da 4 a 6 posti, finitura rovere.",price:299,old:459,pop:82},
-  {id:12,name:"Scrivania con cassettiera",cat:"camera",icon:"💻",desc:"Ideale per studio e smart working.",price:149,old:229,pop:73}
+  {id:12,name:"Scrivania con cassettiera",cat:"camera",icon:"💻",desc:"Ideale per studio e smart working.",price:149,old:229,pop:73},
+  {id:13,name:"Crema viso idratante 50 ml",cat:"bellezza",icon:"🧴",desc:"Idratazione quotidiana per tutti i tipi di pelle.",price:14.90,old:24.90,pop:96},
+  {id:14,name:"Siero viso vitamina C 30 ml",cat:"bellezza",icon:"✨",desc:"Illumina la pelle e aiuta a uniformare il colorito.",price:19.90,old:34.90,pop:94},
+  {id:15,name:"Set skincare completo",cat:"bellezza",icon:"🌸",desc:"Detergente, tonico, siero e crema in un unico cofanetto.",price:39.90,old:69.90,pop:92},
+  {id:16,name:"Profumo donna 50 ml",cat:"bellezza",icon:"🌺",desc:"Fragranza floreale, lunga durata.",price:29.90,old:49.90,pop:89},
+  {id:17,name:"Profumo uomo 50 ml",cat:"bellezza",icon:"🌿",desc:"Fragranza fresca e legnosa per ogni giorno.",price:29.90,old:49.90,pop:86},
+  {id:18,name:"Kit make-up essenziale",cat:"bellezza",icon:"💄",desc:"Fondotinta, mascara, rossetto e palette occhi.",price:24.90,old:44.90,pop:91},
+  {id:19,name:"Shampoo e balsamo riparatori",cat:"bellezza",icon:"🫧",desc:"Per capelli secchi e danneggiati, 250 ml ciascuno.",price:12.90,old:21.90,pop:85},
+  {id:20,name:"Asciugacapelli professionale",cat:"bellezza",icon:"💨",desc:"2200 W, 3 temperature e beccuccio concentratore.",price:34.90,old:59.90,pop:88}
 ];
 
 let activeCat = "tutti";
