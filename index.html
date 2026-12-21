@@ -129,7 +129,7 @@
       <h2>Negozio + SaaS, un’unica piattaforma</h2>
       <p>Vendiamo prodotti per la casa e aiutiamo i negozi locali a vendere online con catalogo, ordini e abbonamento mensile.</p>
       <div class="stats">
-        <div class="stat"><b>89</b>prodotti con foto e colori</div>
+        <div class="stat"><b>140</b>prodotti con foto e colori</div>
         <div class="stat"><b>WhatsApp</b>ordini Numero 1 e 2</div>
         <div class="stat"><b>Napoli</b>Centrale, per tutta Italia</div>
       </div>
@@ -152,7 +152,7 @@
     <div class="cats" id="cats"></div>
   </section>
 
-  <section id="catalogo">
+  <section class="panel" style="margin:24px 0;background:linear-gradient(135deg,#fff7ed,#ffe4e6)"><h2>🏷️ Vetrina 1-5 euro</h2><p class="sub">Piccoli prezzi CasaFacile Shop: ganci, panni microfibra, candele, calze, portachiavi Napoli, adesivi, elastici capelli e idee regalo da 1,99€ a 4,99€. Tocca cerca e scrivi 1-5 oppure scorri il catalogo: foto, prezzi e colori su ogni scheda.</p></section><section id="catalogo">
     <div class="section-head">
       <div><h2 class="title" id="offerte">Catalogo e offerte speciali</h2><p class="sub">Prodotti selezionati e offerte partner aggiornate: per ordini e disponibilità scrivici su WhatsApp.</p></div>
     </div>
@@ -344,6 +344,24 @@ const products = [
   {id:120,name:"Babbel 12 mesi offerta partner",cat:"partner",icon:"🛍️",img:"categorie-elettrodomestici.webp",desc:"Nuovo prodotto CasaFacile Shop: foto, colori e prezzo chiari. Disponibilità e spedizione confermate in chat prima del pagamento.",price:95.88,old:124.64,pop:92},
   {id:121,name:"Smartbox Addio stress per due",cat:"partner",icon:"🛍️",img:"categorie-elettrodomestici.webp",desc:"Nuovo prodotto CasaFacile Shop: foto, colori e prezzo chiari. Disponibilità e spedizione confermate in chat prima del pagamento.",price:39.9,old:51.87,pop:92},
   {id:122,name:"Esperienza Napoli Pompei offerta partner",cat:"partner",icon:"🛍️",img:"categorie-elettrodomestici.webp",desc:"Nuovo prodotto CasaFacile Shop: foto, colori e prezzo chiari. Disponibilità e spedizione confermate in chat prima del pagamento.",price:60,old:78.0,pop:92},
+  {id:123,name:"Gancio adesivo multiuso x4",cat:"cucine",icon:"🏷️",img:"categorie-cucina-soggiorno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:2.99,old:4.49,pop:99},
+  {id:124,name:"Panno microfibra cucina x3",cat:"cucine",icon:"🏷️",img:"categorie-cucina-soggiorno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:3.99,old:5.99,pop:99},
+  {id:125,name:"Candela profumata piccola",cat:"soggiorno",icon:"🏷️",img:"categorie-cucina-soggiorno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:4.99,old:7.49,pop:99},
+  {id:126,name:"Sottobicchieri sughero x6",cat:"soggiorno",icon:"🏷️",img:"categorie-cucina-soggiorno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:3.99,old:5.99,pop:99},
+  {id:127,name:"Calzini antiscivolo casa",cat:"camera",icon:"🏷️",img:"prodotti-camera-colori.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:4.99,old:7.49,pop:99},
+  {id:128,name:"Mascherina notte morbida",cat:"camera",icon:"🏷️",img:"prodotti-camera-colori.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:3.99,old:5.99,pop:99},
+  {id:129,name:"Spugna bagno esfoliante",cat:"bagno",icon:"🏷️",img:"categorie-bambini-bagno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:2.99,old:4.49,pop:99},
+  {id:130,name:"Portasapone drenante",cat:"bagno",icon:"🏷️",img:"categorie-bambini-bagno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:3.99,old:5.99,pop:99},
+  {id:131,name:"Fascette cavi riutilizzabili x10",cat:"elettronica",icon:"🏷️",img:"categorie-abbigliamento-elettronica.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:2.99,old:4.49,pop:99},
+  {id:132,name:"Supporto telefono pieghevole",cat:"elettronica",icon:"🏷️",img:"categorie-abbigliamento-elettronica.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:4.99,old:7.49,pop:99},
+  {id:133,name:"Elastici capelli morbidi x20",cat:"bellezza",icon:"🏷️",img:"prodotti-bellezza-colori.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:2.99,old:4.49,pop:99},
+  {id:134,name:"Specchietto tascabile",cat:"bellezza",icon:"🏷️",img:"prodotti-bellezza-colori.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:3.99,old:5.99,pop:99},
+  {id:135,name:"Calze cotone unisex",cat:"abbigliamento",icon:"🏷️",img:"categorie-abbigliamento-elettronica.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:4.99,old:7.49,pop:99},
+  {id:136,name:"Portachiavi Napoli Vesuvio",cat:"personalizzati",icon:"🏷️",img:"prodotti-napoli-colori.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:4.99,old:7.49,pop:99},
+  {id:137,name:"Adesivi Napoli Vesuvio x5",cat:"personalizzati",icon:"🏷️",img:"prodotti-napoli-colori.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:2.99,old:4.49,pop:99},
+  {id:138,name:"Matite colorate bambini x12",cat:"bambini",icon:"🏷️",img:"categorie-bambini-bagno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:3.99,old:5.99,pop:99},
+  {id:139,name:"Bollicine sapone bambini",cat:"bambini",icon:"🏷️",img:"categorie-bambini-bagno.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:2.99,old:4.49,pop:99},
+  {id:140,name:"Sacchetto regalo Natale",cat:"partner",icon:"🏷️",img:"categorie-elettrodomestici.webp",desc:"Vetrina 1-5 euro CasaFacile Shop: piccolo prezzo, foto e colori. Spedizione confermata in chat, ideale in bundle.",price:1.99,old:2.98,pop:99},
   {id:15,name:"Set skincare completo",cat:"bellezza",icon:"🌸",img:"prodotti-bellezza-colori.webp",desc:"Detergente, tonico, siero e crema in un unico cofanetto.",price:39.90,old:69.90,pop:92},
   {id:16,name:"Profumo donna 50 ml",cat:"bellezza",icon:"🌺",img:"prodotti-bellezza-colori.webp",desc:"Fragranza floreale, lunga durata.",price:29.90,old:49.90,pop:89},
   {id:17,name:"Profumo uomo 50 ml",cat:"bellezza",icon:"🌿",img:"prodotti-bellezza-colori.webp",desc:"Fragranza fresca e legnosa per ogni giorno.",price:29.90,old:49.90,pop:86},
