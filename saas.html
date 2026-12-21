@@ -151,6 +151,12 @@
         <p style="margin-top:18px"><button class="btn" onclick="alert('Nella versione reale qui collegheremo il pagamento con carta.')">Attiva il piano Pro</button>
         <button class="btn ghost" onclick="alert('Piano Base: 19 €/mese. Piano Business: 99 €/mese.')">Vedi altri piani</button></p>
       </div>
+      <div class="panel" style="margin-top:18px">
+        <h2>Gestione da due telefoni</h2>
+        <p class="sub">Sincronizza prodotti e ordini tra i due telefoni: su un telefono tocca "Copia dati", manda il codice all'altro telefono e lì tocca "Incolla dati".</p>
+        <p style="margin-top:14px"><button class="btn" onclick="exportData()">Copia dati per l'altro telefono</button>
+        <button class="btn ghost" onclick="importData()">Incolla dati dall'altro telefono</button></p>
+      </div>
     </section>
   </main>
 </div>
@@ -233,6 +239,22 @@ function addProduct(e){
 }
 function removeProduct(i){products.splice(i,1);save();renderAll();}
 enter();
+
+function exportData(){
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify({products,orders}))));
+  if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>alert("Dati copiati. Incollali in un messaggio all'altro telefono."));}
+  else prompt("Copia questo codice e mandalo all'altro telefono:",code);
+}
+function importData(){
+  const code=prompt("Incolla qui il codice ricevuto dall'altro telefono:");
+  if(!code)return;
+  try{
+    const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    if(!Array.isArray(data.products)||!Array.isArray(data.orders))throw 0;
+    products=data.products;orders=data.orders;save();renderAll();
+    alert("Dati sincronizzati su questo telefono.");
+  }catch(e){alert("Codice non valido, riprova.");}
+}
 </script>
 </body>
 </html>
