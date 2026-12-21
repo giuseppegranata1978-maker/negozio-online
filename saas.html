@@ -127,7 +127,8 @@
     </section>
 
     <section id="view-orders" class="hidden">
-      <div class="panel"><h2>Tutti gli ordini</h2><div id="orderTable"></div></div>
+      <div class="panel"><h2>Tutti gli ordini</h2><div id="orderTable"></div>
+        <p style="margin-top:14px"><button class="btn ghost" onclick="exportOrders()">Scarica ordini in CSV</button></p></div>
     </section>
 
     <section id="view-stats" class="hidden">
@@ -254,6 +255,14 @@ function importData(){
     products=data.products;orders=data.orders;save();renderAll();
     alert("Dati sincronizzati su questo telefono.");
   }catch(e){alert("Codice non valido, riprova.");}
+}
+
+function exportOrders(){
+  const rows=[["Ordine","Cliente","Prodotto","Totale","Stato"],...orders.map(o=>[o.id,o.customer,o.item,String(o.total).replace(".",","),o.status])];
+  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(";")).join("\n");
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
+  a.download="ordini-casaconvenienza.csv";a.click();
 }
 </script>
 </body>
