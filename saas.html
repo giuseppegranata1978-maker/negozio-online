@@ -90,7 +90,7 @@
       <button data-view="products" onclick="showView('products',this)">🛍️ Prodotti</button>
       <button data-view="orders" onclick="showView('orders',this)">🧾 Ordini</button>
       <button data-view="stats" onclick="showView('stats',this)">📈 Statistiche</button>
-      <button data-view="plan" onclick="showView('plan',this)">💳 Piano</button>
+      <button data-view="suppliers" onclick="showView('suppliers',this)">🚚 Fornitori</button><button data-view="marketing" onclick="showView('marketing',this)">📣 Marketing</button><button data-view="plan" onclick="showView('plan',this)">💳 Piano</button>
       <button onclick="logout()">↩️ Esci</button>
     </nav>
   </aside>
@@ -101,7 +101,7 @@
       <a class="btn dark" href="index.html">Vedi il negozio</a>
     </div>
 
-    <section id="view-home">
+    <section id="view-home"><div class="panel"><img src="copertina-natale.webp" alt="CasaFacile Shop Natale" style="width:100%;border-radius:18px"><h2 style="margin-top:14px">CasaFacile Shop · 89 prodotti con foto, prezzi e colori</h2><p class="sub">Ordini WhatsApp Numero 1 e Numero 2 · Napoli Centrale · Collezione Napoli · Bellezza CasaFacile</p></div>
       <div class="cards">
         <div class="card"><div class="label">Vendite questo mese</div><div class="value" id="kSales">0 €</div><span class="up">▲ 18% sul mese scorso</span></div>
         <div class="card"><div class="label">Ordini</div><div class="value" id="kOrders">0</div><span class="up">▲ 12%</span></div>
@@ -142,7 +142,9 @@
       </div>
     </section>
 
-    <section id="view-plan" class="hidden">
+    <section id="view-suppliers" class="hidden"><div class="panel"><h2>Fornitori attivi e consigliati</h2><table><tr><th>Fornitore</th><th>Categoria</th><th>Costi</th><th>Stato</th></tr><tr><td>Hoplix</td><td>Personalizzati Napoli</td><td>T-shirt 7,90€ · Felpa 17,90€ · Tazza 5,50€ · Sped. 4,95€</td><td>Attivo gratuito</td></tr><tr><td>Printify</td><td>Tazza/T-shirt/Poster Napoli</td><td>5,12€ / 7,80€ / 6,17€ + spedizione</td><td>Bozze pronte</td></tr><tr><td>Selfnamed</td><td>Bellezza CasaFacile</td><td>Siero 12,90€ · Patch 13,40€ · Labbra 17€ · -15% primo ordine</td><td>Attivo gratuito</td></tr><tr><td>1Style</td><td>Bellezza Italia</td><td>161 prodotti · Sped. 8€ · Gratis sopra 30-40€</td><td>Attivo gratuito</td></tr><tr><td>Awin / Amazon</td><td>Offerte partner</td><td>Avilia 10-15% · De'Longhi 7% · Amazon casa 5%</td><td>Da completare</td></tr><tr><td>CJ / YesStyle</td><td>Cina UE / Giappone beauty</td><td>Solo stock UE e affiliazione sicura</td><td>Ricerca pronta</td></tr></table></div></section>
+<section id="view-marketing" class="hidden"><div class="panel"><h2>Marketing e Google</h2><p class="sub">Checklist per uscire subito su Google e vendere su WhatsApp.</p><table><tr><th>Passo</th><th>Stato</th></tr><tr><td>Dominio casafacileshop.it</td><td>Domani dopo ricarica 20€</td></tr><tr><td>Google Search Console + sitemap</td><td>Pronto da registrare</td></tr><tr><td>Profilo Google Business Napoli Centrale</td><td>Da creare</td></tr><tr><td>WhatsApp Business + gruppo ordini</td><td>Da attivare sul telefono</td></tr><tr><td>Foto prodotti, prezzi e colori</td><td>89 schede complete</td></tr><tr><td>Copertina Natale e pubblicità Napoli</td><td>Pronta</td></tr></table><p style="margin-top:14px"><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('CasaFacile Shop Napoli: casa, bellezza e regali personalizzati. Guarda il negozio: https://giuseppegranata1978-maker.github.io/negozio-online/');alert('Testo pubblicità copiato')">Copia testo pubblicità</button></p></div></section>
+<section id="view-plan" class="hidden">
       <div class="panel">
         <div class="plan-row">
           <div><h2>Piano Pro</h2><p class="sub">Prodotti illimitati, pagamenti con carta, magazzino e statistiche.</p></div>
