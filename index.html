@@ -222,7 +222,7 @@
 <footer>
   <div class="wrap">
     <strong>CasaFacile Shop</strong> — Negozio online e SaaS per negozi locali.<br>
-    Napoli Centrale · Ordini e assistenza su WhatsApp: <a href="https://wa.me/393773758978" style="text-decoration:underline">scrivici qui</a>
+    Napoli Centrale · Ordini e assistenza su WhatsApp: <a href="https://wa.me/393773758978" style="text-decoration:underline">Numero 1</a> · <a href="https://wa.me/393314768595" style="text-decoration:underline">Numero 2</a>
   </div>
 </footer>
 
@@ -232,7 +232,7 @@
     <h2>Il tuo carrello</h2>
     <div id="cartItems"></div>
     <div class="total"><span>Totale</span><span id="cartTotal">0,00 €</span></div>
-    <button class="btn primary" style="width:100%" onclick="checkout()">Ordina su WhatsApp</button>
+    <button class="btn primary" style="width:100%;margin-bottom:8px" onclick="checkout('393773758978')">Ordina su WhatsApp · Numero 1</button><button class="btn" style="width:100%" onclick="checkout('393314768595')">Ordina su WhatsApp · Numero 2</button>
     <p class="sub" style="margin-top:12px">L'ordine arriva su WhatsApp: confermiamo disponibilità, consegna e pagamento in chat.</p>
   </aside>
 </div>
@@ -372,7 +372,7 @@ function renderCart(){
 function openCart(){ document.getElementById("drawer").classList.add("open"); }
 function closeCart(){ document.getElementById("drawer").classList.remove("open"); }
 
-function checkout(){
+function checkout(number){
   const entries = Object.entries(cart);
   if(!entries.length){ alert("Il carrello è vuoto."); return; }
   let total=0;
@@ -381,7 +381,7 @@ function checkout(){
     return `• ${p.name} x${q} — ${euro(p.price*q)}`;
   });
   const text = `Ciao, voglio ordinare:\n${lines.join("\n")}\nTotale: ${euro(total)}`;
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,"_blank");
+  window.open(`https://wa.me/${number||WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,"_blank");
 }
 function choosePlan(name,price){
   const text = `Ciao, voglio provare il piano SaaS ${name} da ${price} €/mese.`;
