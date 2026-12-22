@@ -91,6 +91,17 @@
   }
   @media(max-width:520px){.grid{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}}
 .thumb img{width:100%;height:220px;object-fit:cover;display:block}
+
+/* Catalogo trend 2026 */
+body{background:linear-gradient(180deg,#fff7ed 0,#ffffff 420px,#eff6ff 100%)}
+.hero h1{letter-spacing:-.04em}.hero .eyebrow{background:linear-gradient(90deg,#f97316,#ec4899);color:#fff;border:0}
+.cats{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}.cat{min-width:150px;border-radius:26px;scroll-snap-align:start;transition:.2s}.cat:hover{transform:translateY(-3px)}.cat.active{background:linear-gradient(145deg,#fff,#ffedd5);border-color:#f97316;box-shadow:0 14px 30px rgba(249,115,22,.18)}.cat img{height:92px;border-radius:20px}
+.grid{gap:22px}.product{border-radius:30px;border:1px solid rgba(15,23,42,.06);box-shadow:0 18px 42px rgba(15,23,42,.10);transition:.22s;position:relative}.product:hover{transform:translateY(-5px);box-shadow:0 26px 55px rgba(15,23,42,.16)}
+.thumb{height:260px;background:#fff}.thumb img,.thumb .sprite{height:100%!important;transition:.3s}.product:hover .thumb img,.product:hover .thumb .sprite{transform:scale(1.035)}
+.p-body{padding:18px}.badge{background:linear-gradient(90deg,#f97316,#ec4899);color:#fff;border-radius:999px;padding:6px 10px;font-size:.78rem}.p-name{font-size:1.12rem;letter-spacing:-.02em}.p-desc{color:#64748b;line-height:1.45}.price{font-size:1.65rem;color:#0f172a;letter-spacing:-.03em}.old{color:#94a3b8}
+.product .add,.product .btn.primary{width:100%;margin-top:10px;border-radius:999px;padding:13px 16px;font-weight:900}.product .add{background:#0f172a;color:#fff;border:0}.product .btn.primary{background:linear-gradient(90deg,#f97316,#ec4899);color:#fff;border:0}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr);gap:14px}.thumb{height:185px}.p-body{padding:13px}.p-name{font-size:.98rem}.p-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.price{font-size:1.3rem}.cat{min-width:128px}}
+@media(max-width:420px){.grid{grid-template-columns:repeat(2,1fr)}.thumb{height:160px}.product .add,.product .btn.primary{padding:11px 8px;font-size:.86rem}}
 </style>
 </head>
 <body>
@@ -114,7 +125,7 @@
 </header>
 
 <main class="wrap">
-  <img src="copertina-natale.webp" alt="CasaFacile Shop Natale a Napoli" style="width:100%;border-radius:28px;margin-top:18px;box-shadow:var(--shadow)">
+  <img src="copertina-negozio.webp" alt="CasaFacile Shop Napoli prodotti casa bellezza regali" style="width:100%;border-radius:28px;margin-top:18px;box-shadow:var(--shadow)">
   <div class="hero">
     <div>
       <span class="eyebrow">Da Napoli Centrale, per tutta Italia</span>
@@ -539,7 +550,7 @@ function renderProducts(){
   const catName=(categories.find(c=>c.id===activeCat)||{}).name||"Catalogo"; document.getElementById("offerte").textContent=catName; document.getElementById("catalogInfo").textContent=list.length+" prodotti con foto, prezzi e colori. Tocca Video prodotto o Aggiungi al carrello."; document.getElementById("products").innerHTML = list.length ? list.map(p => {
     const off = Math.round((1-p.price/p.old)*100);
     return `<article class="product">
-      <div class="thumb">${`<img src="${productImage(p)}" alt="${p.name}" loading="eager" onerror="this.onerror=null;this.src='copertina-natale.webp'" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`}</div>
+      <div class="thumb">${productThumb(p)}</div>
       <div class="p-body">
         <span class="badge">-${off}% oggi</span>
         <div class="p-name">${p.name}</div>
