@@ -545,7 +545,7 @@ const photoSprites=[["crema viso","catalogo-foto-9.webp",0,0],["lampada sveglia"
 ["mollette","vetrina-foto-3.webp",0,0],["spugne cucina","vetrina-foto-3.webp",0,1],["tovaglioli","vetrina-foto-3.webp",0,2],["ferma porta","vetrina-foto-3.webp",1,0],["nastro adesivo decorativo","vetrina-foto-3.webp",1,1],["batterie","vetrina-foto-3.webp",1,2],["profumatore armadio","vetrina-foto-3.webp",2,0],["grucce","vetrina-foto-3.webp",2,1],["cuffia doccia","vetrina-foto-3.webp",2,2],
 ["spazzolino viaggio","vetrina-foto-4.webp",0,0],["lima unghie","vetrina-foto-4.webp",0,1],["cotton fioc","vetrina-foto-4.webp",0,2],["foulard","vetrina-foto-4.webp",1,0],["guanti touch","vetrina-foto-4.webp",1,1],["cintura elastica","vetrina-foto-4.webp",1,2],["pulisci schermo","vetrina-foto-4.webp",2,0],["copri webcam","vetrina-foto-4.webp",2,1],["palloncini","vetrina-foto-4.webp",2,2]
 ];
-function photoSprite(p){const n=p.name.toLowerCase();const m=photoSprites.find(x=>n.includes(x[0]));return m?{file:m[1],row:m[2],col:m[3]}:null}
+function photoSprite(p){const n=p.name.toLowerCase();const m=[...photoSprites].sort((a,b)=>b[0].length-a[0].length).find(x=>n.includes(x[0]));return m?{file:m[1],row:m[2],col:m[3]}:null}
 function productThumb(p){const sp=photoSprite(p);if(sp)return `<div class="sprite" role="img" aria-label="${p.name}" style="width:100%;height:100%;background-image:url('${sp.file}');background-size:300% 300%;background-position:${sp.col*50}% ${sp.row*50}%"></div>`;return `<img src="${productImage(p)}" alt="${p.name}" loading="eager" style="width:100%;height:100%;object-fit:cover;border-radius:inherit">`}
 
 function renderProducts(){
