@@ -505,12 +505,13 @@ function renderProducts(){
         <div class="p-name">${p.name}</div>
         <p class="p-desc">${p.desc}</p><div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px;margin:8px 0;font-size:.84rem;line-height:1.45"><b>Marca:</b> ${productInfo(p).brand}<br><b>Modello:</b> ${productInfo(p).model}<br><b>Info:</b> ${productInfo(p).specs}<br><b>Spedizione:</b> ${productInfo(p).ship}</div><div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;align-items:center"><span style="font-size:.8rem;font-weight:700">Colori:</span>${[["Originale","none"],["Blu","hue-rotate(180deg)"],["Rosso","hue-rotate(320deg) saturate(1.4)"],["Verde","hue-rotate(90deg)"],["Oro","sepia(.7) saturate(1.6)"]].map(([n,f])=>`<button onclick="this.closest('.product').querySelector('.thumb img,.thumb .sprite').style.filter='${f}'" style="border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer;font-size:.8rem">${n}</button>`).join("")}</div>
         <div class="price-row"><span class="price">${euro(p.price)}</span><span class="old">${euro(p.old)}</span></div>
-        <button class="add" onclick="openProductVideoById(${p.id})">▶ Video prodotto</button><button class="btn primary" onclick="addToCart(${p.id})">Aggiungi al carrello</button>
+        <button class="add" onclick="openProductVideoById(${p.id})">▶ Video prodotto</button><button class="btn primary" onclick="addToCart(${p.id})">Aggiungi al carrello</button>${(p.cat==='partner'||p.name.toLowerCase().includes('partner'))?`<a class="btn" style="display:block;text-align:center;margin-top:8px;background:#ff9900;color:#111;font-weight:800" href="${amazonLink(p)}" target="_blank" rel="nofollow sponsored noopener">Vedi offerta su Amazon</a><p style="font-size:.75rem;color:#64748b;margin:6px 0 0">Link affiliato Amazon: prezzo invariato per te, possiamo ricevere una commissione.</p>`:''}
       </div>
     </article>`;
   }).join("") : `<p class="empty">Nessun prodotto trovato.</p>`;
 }
 
+function amazonLink(p){const q=encodeURIComponent(p.name.replace(/Offerta partner:?|offerta partner/g,'').trim());return 'https://www.amazon.it/s?k='+q+'&tag=casafacileshop-21'}
 function saveCart(){ localStorage.setItem("cart", JSON.stringify(cart)); renderCart(); }
 function addToCart(id){ cart[id]=(cart[id]||0)+1; saveCart(); openCart(); }
 function changeQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; saveCart(); }
