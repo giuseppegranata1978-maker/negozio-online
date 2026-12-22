@@ -48,21 +48,21 @@
   h2.title{font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em}
   .sub{color:var(--muted)}
   .cats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-  .cat{background:var(--card);border-radius:var(--radius);padding:20px 12px;text-align:center;font-weight:800;box-shadow:0 4px 16px rgba(20,33,61,.07);cursor:pointer;border:2px solid transparent}
+  .cat{background:var(--card);border-radius:var(--radius);padding:12px 10px 16px;overflow:hidden;text-align:center;font-weight:800;box-shadow:0 4px 16px rgba(20,33,61,.07);cursor:pointer;border:2px solid transparent}
   .cat:hover,.cat.active{border-color:var(--brand)}
-  .cat .ico{font-size:2rem;display:block;margin-bottom:8px}
+  .cat .ico{font-size:2rem;display:block;margin-bottom:8px}.cat img{width:100%;height:105px;object-fit:cover;border-radius:14px;display:block;margin-bottom:10px}.cat small{display:block;color:var(--muted);font-weight:700;margin-top:4px}
   .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
   .toolbar input,.toolbar select{padding:13px 16px;border-radius:999px;border:1px solid #e5d9c8;background:#fff;font-size:1rem}
   .toolbar input{flex:1;min-width:220px}
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .product{background:var(--card);border-radius:var(--radius);overflow:hidden;box-shadow:0 6px 22px rgba(20,33,61,.08);display:flex;flex-direction:column}
-  .thumb{height:165px;overflow:hidden;display:grid;place-items:center;font-size:4.2rem;background:linear-gradient(140deg,#ffe8cc,#fff3e0)}
+  .thumb{height:220px;overflow:hidden;display:grid;place-items:center;font-size:4.2rem;background:linear-gradient(140deg,#ffe8cc,#fff3e0)}
   .p-body{padding:16px;display:flex;flex-direction:column;gap:7px;flex:1}
   .badge{align-self:flex-start;background:#ffe3e3;color:#c92a2a;font-weight:850;font-size:.78rem;padding:3px 9px;border-radius:999px}
   .p-name{font-weight:850;font-size:1.05rem}
   .p-desc{color:var(--muted);font-size:.92rem;flex:1}
   .price-row{display:flex;align-items:baseline;gap:9px}
-  .price{font-size:1.45rem;font-weight:950;color:var(--brand)}
+  .price{font-size:1.75rem;font-weight:950;color:var(--brand)}
   .old{color:var(--muted);text-decoration:line-through}
   .add{margin-top:8px;border:0;background:var(--dark);color:#fff;padding:12px;border-radius:12px;font-weight:850;cursor:pointer}
   .add:hover{background:var(--brand)}
@@ -77,8 +77,8 @@
   footer{background:var(--dark);color:#dbe4ff;padding:38px 0;margin-top:30px}
   .drawer{position:fixed;inset:0;background:rgba(20,33,61,.55);display:none;z-index:100}
   .drawer.open{display:block}
-  .panel{position:absolute;right:0;top:0;height:100%;width:min(430px,94vw);background:#fff;padding:24px;overflow:auto}
-  .panel h2{margin-bottom:16px}
+  .drawer .panel{position:absolute;right:0;top:0;height:100%;width:min(430px,94vw);background:#fff;padding:24px;overflow:auto}
+  .drawer .panel h2{margin-bottom:16px}
   .line{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid #eee}
   .qty button{width:30px;height:30px;border-radius:50%;border:1px solid #ddd;background:#fff;cursor:pointer;font-weight:900}
   .total{display:flex;justify-content:space-between;font-size:1.25rem;font-weight:950;margin:20px 0}
@@ -90,7 +90,7 @@
     nav{display:none}.plan.featured{transform:none}
   }
   @media(max-width:520px){.grid{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr}}
-.thumb img{width:100%;height:165px;object-fit:cover;display:block}
+.thumb img{width:100%;height:220px;object-fit:cover;display:block}
 </style>
 </head>
 <body>
@@ -487,11 +487,12 @@ let activeCat = "tutti";
 let cart = JSON.parse(localStorage.getItem("cart") || "{}");
 const euro = n => n.toLocaleString("it-IT",{style:"currency",currency:"EUR"});
 
+const catImages={tutti:"copertina-natale.webp",cucine:"categorie-cucina-soggiorno.webp",soggiorno:"prodotti-casa-colori.webp",camera:"prodotti-camera-colori.webp",bagno:"categorie-bambini-bagno.webp",elettrodomestici:"categorie-elettrodomestici.webp",bellezza:"prodotti-bellezza-colori.webp",abbigliamento:"categorie-abbigliamento-elettronica.webp",elettronica:"categorie-abbigliamento-elettronica.webp",bambini:"categorie-bambini-bagno.webp",personalizzati:"prodotti-napoli-colori.webp",partner:"categorie-elettrodomestici.webp",vetrina15:"copertina-natale.webp"};
 function renderCats(){
-  document.getElementById("cats").innerHTML = categories.map(c =>
-    `<div class="cat ${c.id===activeCat?'active':''}" onclick="setCat('${c.id}')">
-       <span class="ico">${c.icon}</span>${c.name}
-     </div>`).join("");
+  document.getElementById("cats").innerHTML = categories.map(c=>{
+    const n=c.id==="tutti"?products.length:c.id==="vetrina15"?products.filter(p=>p.price<=5).length:products.filter(p=>p.cat===c.id).length;
+    return `<div class="cat ${c.id===activeCat?'active':''}" onclick="setCat('${c.id}')"><img src="${catImages[c.id]||'copertina-natale.webp'}" alt="${c.name}" loading="eager"><span class="ico">${c.icon}</span>${c.name}<small>${n} prodotti · foto e prezzi</small></div>`;
+  }).join("");
 }
 function setCat(id){ activeCat=id; document.getElementById("search").value=""; renderCats(); renderProducts(); document.getElementById("catalogo").scrollIntoView({behavior:"smooth",block:"start"}); }
 
