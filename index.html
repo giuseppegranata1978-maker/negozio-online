@@ -506,7 +506,7 @@ function renderProducts(){
   }).join("") : `<p class="empty">Nessun prodotto trovato.</p>`;
 }
 
-function amazonLink(p){const q=encodeURIComponent(p.name.replace(/Offerta partner:?|offerta partner/g,'').trim());return 'https://www.amazon.it/s?k='+q+'&tag=casafacileshop-21'}
+function amazonLink(p){const q=encodeURIComponent(p.name.replace(/Offerta partner:?|offerta partner/g,'').trim());return 'https://www.amazon.it/s?k='+q+'&tag=casafacilesho-21'}
 function saveCart(){ localStorage.setItem("cart", JSON.stringify(cart)); renderCart(); }
 function addToCart(id){ cart[id]=(cart[id]||0)+1; saveCart(); openCart(); }
 function changeQty(id,d){ cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; saveCart(); }
