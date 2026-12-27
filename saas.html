@@ -3,94 +3,98 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CasaFacile Shop SaaS — Dashboard negozio</title>
+<title>CasaFacile Shop SaaS — Dashboard negozio (demo gratuita)</title>
+<meta name="description" content="Dashboard dimostrativa CasaFacile Shop: catalogo 476 prodotti, clienti, ordini ed export CSV. Dati salvati solo sul dispositivo.">
 <style>
-  :root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--muted:#6b7280;--brand:#e8590c;--brand2:#f59f00;--dark:#14213d;--ok:#2b8a3e;--radius:18px;--shadow:0 10px 30px rgba(20,33,61,.10)}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
-  a{color:inherit;text-decoration:none}
-  .hidden{display:none!important}
-  /* Login */
-  .login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px;background:linear-gradient(150deg,var(--dark),#274690)}
-  .login{background:#fff;border-radius:26px;padding:34px;width:min(430px,100%);box-shadow:var(--shadow)}
-  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.3rem}
-  .logo-mark{width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff}
-  .logo span{color:var(--brand)}
-  .login h1{font-size:1.7rem;margin:18px 0 6px;letter-spacing:-.02em}
-  .sub{color:var(--muted)}
-  label{display:block;font-weight:750;margin:16px 0 6px}
-  input,select{width:100%;padding:13px 15px;border:1px solid #dfe3ea;border-radius:12px;font-size:1rem;background:#fff}
-  .btn{display:inline-block;border:0;padding:13px 20px;border-radius:999px;font-weight:850;cursor:pointer;background:var(--brand);color:#fff}
-  .btn.dark{background:var(--dark)} .btn.ghost{background:#eef1f6;color:var(--ink)} .btn.small{padding:8px 14px;font-size:.9rem}
-  .login .btn{width:100%;margin-top:20px}
-  .demo{background:#fff3bf;border-radius:12px;padding:12px 14px;margin-top:16px;font-size:.92rem}
-  /* App */
-  .app{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
-  aside{background:var(--dark);color:#dbe4ff;padding:24px 18px}
-  aside .logo{color:#fff;margin-bottom:28px}
-  .menu{display:grid;gap:8px}
-  .menu button{border:0;background:transparent;color:#dbe4ff;text-align:left;padding:12px 14px;border-radius:12px;font-weight:750;cursor:pointer;font-size:1rem}
-  .menu button.active,.menu button:hover{background:rgba(255,255,255,.13);color:#fff}
-  main{padding:28px;max-width:1150px;width:100%;margin:0 auto}
-  .top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
-  h1.page{font-size:2rem;letter-spacing:-.03em}
-  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:20px}
-  .card{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 5px 18px rgba(20,33,61,.07)}
-  .card .label{color:var(--muted);font-weight:700;font-size:.9rem}
-  .card .value{font-size:1.9rem;font-weight:950;margin:4px 0}
-  .up{color:var(--ok);font-weight:800}
-  .panel{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 5px 18px rgba(20,33,61,.07);margin-bottom:20px}
-  .panel h2{margin-bottom:14px}
-  table{width:100%;border-collapse:collapse}
-  th,td{text-align:left;padding:11px 8px;border-bottom:1px solid #eef1f6}
-  th{color:var(--muted);font-size:.86rem;text-transform:uppercase;letter-spacing:.04em}
-  .pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.82rem;background:#e7f5e9;color:var(--ok)}
-  .pill.wait{background:#fff3bf;color:#8a6100}.pill.ship{background:#e3ecff;color:#274690}
-  .form-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr auto;gap:12px;align-items:end}
-  .bars{display:grid;grid-template-columns:repeat(7,1fr);gap:14px;align-items:end;height:190px;padding-top:10px}
-  .bar-col{text-align:center;color:var(--muted);font-size:.85rem}
-  .bar{background:linear-gradient(180deg,var(--brand2),var(--brand));border-radius:10px 10px 0 0;margin:0 auto 8px;width:70%}
-  .plan-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
-  @media(max-width:900px){
-    .app{grid-template-columns:1fr}
-    aside{padding:16px}.menu{grid-template-columns:repeat(3,1fr)}
-    .cards{grid-template-columns:repeat(2,1fr)}
-    .form-grid{grid-template-columns:1fr 1fr}
-    main{padding:18px} table{font-size:.92rem}
-  }
-  @media(max-width:540px){.cards{grid-template-columns:1fr}.menu{grid-template-columns:repeat(2,1fr)}.form-grid{grid-template-columns:1fr}}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--muted:#667085;--brand:#e8590c;--brand2:#f59f00;--dark:#14213d;--ok:#2b8a3e;--warn:#fff3bf;--line:#e8ecf3;--radius:18px;--shadow:0 10px 30px rgba(20,33,61,.10)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+a{color:#b44a08;font-weight:750}.hidden{display:none!important}.sub{color:var(--muted)}
+.login-wrap{min-height:100dvh;display:grid;place-items:center;padding:18px;background:radial-gradient(900px 500px at 20% 0,#f59f0055,transparent),linear-gradient(150deg,var(--dark),#274690)}
+.login{background:#fff;border-radius:26px;padding:30px;width:min(450px,100%);box-shadow:var(--shadow)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;color:var(--ink)}
+.logo-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff}
+.logo b{color:var(--brand)}
+.login h1{font-size:1.65rem;line-height:1.15;margin:18px 0 6px;letter-spacing:-.02em}
+label{display:block;font-weight:750;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #dfe3ea;border-radius:12px;font:inherit;background:#fff;color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:3px solid #ffd8a8;border-color:var(--brand)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;padding:12px 18px;border-radius:999px;font-weight:850;cursor:pointer;background:var(--brand);color:#fff;font:inherit;text-decoration:none}
+.btn.dark{background:var(--dark)}.btn.ghost{background:#eef1f6;color:var(--ink)}.btn.small{padding:7px 12px;font-size:.88rem}.btn.danger{background:#ffe3e3;color:#a61e1e}
+.login .btn{width:100%;margin-top:18px}
+.demo{background:var(--warn);border-radius:12px;padding:12px 14px;margin-top:16px;font-size:.92rem}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin-top:14px}.check input{width:auto;margin-top:4px}
+.app{display:grid;grid-template-columns:238px minmax(0,1fr);min-height:100dvh}
+aside{background:var(--dark);color:#dbe4ff;padding:24px 18px;position:sticky;top:0;height:100dvh}
+aside .logo{color:#fff;margin-bottom:26px}
+.menu{display:grid;gap:7px}
+.menu button{border:0;background:transparent;color:#dbe4ff;text-align:left;padding:11px 13px;border-radius:12px;font-weight:750;cursor:pointer;font:inherit;white-space:nowrap}
+.menu button.active,.menu button:hover{background:rgba(255,255,255,.14);color:#fff}
+main{padding:28px;max-width:1180px;width:100%;margin:0 auto;min-width:0}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px;flex-wrap:wrap}
+h1.page{font-size:2rem;letter-spacing:-.03em;line-height:1.1}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-bottom:18px}
+.card,.panel{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 5px 18px rgba(20,33,61,.07)}
+.panel{margin-bottom:18px}.panel h2{margin-bottom:12px}.panel h3{margin:16px 0 8px}
+.card .label{color:var(--muted);font-weight:750;font-size:.9rem}.card .value{font-size:1.85rem;font-weight:950;margin:3px 0}
+.hero{background:linear-gradient(135deg,var(--dark),#274690);color:#fff}.hero .sub{color:#dbe4ff}.hero h2{font-size:1.55rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{color:var(--muted);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em}
+td img{width:46px;height:46px;object-fit:cover;border-radius:10px;background:#eef1f6}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-weight:800;font-size:.82rem;background:#e7f5e9;color:var(--ok)}
+.pill.wait{background:var(--warn);color:#8a6100}.pill.ship{background:#e3ecff;color:#274690}.pill.demo-pill{background:#f3e8ff;color:#6b21a8}
+.form-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+.form-grid .wide{grid-column:span 2}.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin-bottom:12px}.toolbar>div{flex:1;min-width:180px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.plan{border:2px solid var(--line);border-radius:18px;padding:20px;background:#fff}.plan.featured{border-color:var(--brand);box-shadow:var(--shadow)}
+.price{font-size:2rem;font-weight:950}.plan ul{margin:12px 0 0 18px;color:var(--muted)}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);gap:12px;align-items:end;height:190px;padding-top:10px}
+.bar-col{text-align:center;color:var(--muted);font-size:.82rem}.bar{background:linear-gradient(180deg,var(--brand2),var(--brand));border-radius:10px 10px 0 0;margin:0 auto 8px;width:68%;min-height:4px}
+.notice{background:#eef6ff;border:1px solid #cfe4ff;border-radius:14px;padding:13px 15px;margin:12px 0}
+.empty{padding:22px;text-align:center;color:var(--muted)}
+footer{color:var(--muted);font-size:.9rem;padding:8px 0 28px}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}aside{position:sticky;z-index:10;height:auto;padding:13px 14px}
+ aside .logo{margin-bottom:10px}.menu{display:flex;overflow-x:auto;padding-bottom:3px}.menu button{padding:9px 11px}
+ main{padding:18px 14px}.cards{grid-template-columns:repeat(2,1fr)}.plans{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:540px){.cards{grid-template-columns:1fr 1fr}.card{padding:15px}.card .value{font-size:1.45rem}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}h1.page{font-size:1.65rem}.login{padding:24px 20px}.bars{gap:6px}}
 </style>
 </head>
 <body>
-
-<!-- LOGIN -->
 <div class="login-wrap" id="loginView">
   <form class="login" onsubmit="login(event)">
-    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>CasaFacile<span>Shop</span>&nbsp;SaaS</div>
+    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>CasaFacile<b>Shop</b>&nbsp;SaaS</div>
     <h1>Gestisci il tuo negozio online</h1>
-    <p class="sub">Catalogo, ordini, magazzino e statistiche in un’unica dashboard.</p>
+    <p class="sub">Catalogo CasaFacile da <strong>476 prodotti</strong>, clienti, ordini, statistiche ed export CSV.</p>
     <label for="shopName">Nome del negozio</label>
-    <input id="shopName" placeholder="Es. Negozio di Giuseppe" required>
+    <input id="shopName" value="CasaFacile Shop" autocomplete="organization" required>
     <label for="email">Email</label>
-    <input id="email" type="email" placeholder="nome@email.it" required>
-    <label for="password">Password</label>
-    <input id="password" type="password" placeholder="La tua password" required>
-    <button class="btn" type="submit">Entra nella dashboard</button>
-    <div class="demo"><strong>Versione dimostrativa:</strong> puoi entrare con qualsiasi email e password. I dati restano salvati solo su questo dispositivo.</div>
-    <p class="sub" style="margin-top:16px"><a href="index.html">← Torna al negozio</a></p>
+    <input id="email" type="email" placeholder="nome@email.it" autocomplete="email" required>
+    <label for="password">Password demo</label>
+    <input id="password" type="password" placeholder="Qualsiasi password (non viene salvata)" autocomplete="current-password" required>
+    <label class="check"><input id="acceptLegal" type="checkbox" required><span>Ho letto <a href="#privacy" onclick="showLegal(event)">Privacy demo</a> e <a href="#termini" onclick="showLegal(event)">Termini demo</a>.</span></label>
+    <button class="btn" type="submit">Entra gratis nella demo</button>
+    <div class="demo"><strong>Login dimostrativo locale:</strong> nessun account reale, nessuna carta e nessun invio al server. La password non viene salvata; nome negozio, email e dati restano solo in questo browser.</div>
+    <div id="legalBox" class="notice hidden"></div>
+    <p class="sub" style="margin-top:16px"><a href="index.html">← Torna al negozio CasaFacile (476 prodotti)</a></p>
   </form>
 </div>
 
-<!-- APP -->
 <div class="app hidden" id="appView">
   <aside>
-    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>CasaFacile<span>Shop</span></div>
-    <nav class="menu">
+    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>CasaFacile<b>Shop</b></div>
+    <nav class="menu" aria-label="Sezioni dashboard">
       <button data-view="home" class="active" onclick="showView('home',this)">📊 Panoramica</button>
       <button data-view="products" onclick="showView('products',this)">🛍️ Prodotti</button>
+      <button data-view="customers" onclick="showView('customers',this)">👥 Clienti</button>
       <button data-view="orders" onclick="showView('orders',this)">🧾 Ordini</button>
       <button data-view="stats" onclick="showView('stats',this)">📈 Statistiche</button>
-      <button data-view="suppliers" onclick="showView('suppliers',this)">🚚 Fornitori</button><button data-view="marketing" onclick="showView('marketing',this)">📣 Marketing</button><button data-view="plan" onclick="showView('plan',this)">💳 Piano</button>
+      <button data-view="plan" onclick="showView('plan',this)">💳 Piani</button>
+      <button data-view="legal" onclick="showView('legal',this)">🔒 Privacy/Termini</button>
       <button onclick="logout()">↩️ Esci</button>
     </nav>
   </aside>
@@ -98,174 +102,306 @@
   <main>
     <div class="top">
       <div><h1 class="page" id="hello">Ciao!</h1><p class="sub" id="shopLabel"></p></div>
-      <a class="btn dark" href="index.html">Vedi il negozio</a>
+      <a class="btn dark" href="index.html">Vedi negozio · 476 prodotti</a>
     </div>
 
-    <section id="view-home"><div class="panel"><img src="copertina-natale.webp" alt="CasaFacile Shop Natale" style="width:100%;border-radius:18px"><h2 style="margin-top:14px">CasaFacile Shop · 89 prodotti con foto, prezzi e colori</h2><p class="sub">Ordini WhatsApp Numero 1 e Numero 2 · Napoli Centrale · Collezione Napoli · Bellezza CasaFacile</p></div>
+    <section id="view-home">
+      <div class="panel hero">
+        <span class="pill demo-pill">Demo gratuita locale</span>
+        <h2 style="margin-top:10px">CasaFacile Shop · catalogo 476 prodotti</h2>
+        <p class="sub">Importa le schede reali da <strong>index.html</strong>, gestisci clienti e ordini sul dispositivo ed esporta CSV. Nessun pagamento attivo in questa versione.</p>
+        <div class="actions">
+          <button class="btn" onclick="importCatalog()">Importa 476 prodotti da index</button>
+          <a class="btn ghost" href="index.html">Apri catalogo pubblico</a>
+        </div>
+        <p class="sub" id="importStatus" style="margin-top:10px"></p>
+      </div>
       <div class="cards">
-        <div class="card"><div class="label">Vendite questo mese</div><div class="value" id="kSales">0 €</div><span class="up">▲ 18% sul mese scorso</span></div>
-        <div class="card"><div class="label">Ordini</div><div class="value" id="kOrders">0</div><span class="up">▲ 12%</span></div>
-        <div class="card"><div class="label">Prodotti attivi</div><div class="value" id="kProducts">0</div><span class="sub">nel catalogo</span></div>
-        <div class="card"><div class="label">Clienti</div><div class="value">342</div><span class="up">▲ 9%</span></div>
+        <div class="card"><div class="label">Incasso ordini registrati</div><div class="value" id="kSales">0 €</div><span class="sub">solo ordini in dashboard</span></div>
+        <div class="card"><div class="label">Ordini</div><div class="value" id="kOrders">0</div><span class="sub">CRUD locale</span></div>
+        <div class="card"><div class="label">Prodotti importati/gestiti</div><div class="value" id="kProducts">0</div><span class="sub">catalogo pubblico: 476</span></div>
+        <div class="card"><div class="label">Clienti</div><div class="value" id="kCustomers">0</div><span class="sub">CRUD locale</span></div>
       </div>
       <div class="panel"><h2>Ultimi ordini</h2><div id="homeOrders"></div></div>
     </section>
 
     <section id="view-products" class="hidden">
       <div class="panel">
-        <h2>Aggiungi un prodotto</h2>
-        <form class="form-grid" onsubmit="addProduct(event)">
-          <div><label>Nome</label><input id="pName" placeholder="Es. Crema viso 50 ml" required></div>
-          <div><label>Prezzo €</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="14.90" required></div>
-          <div><label>Categoria</label>
-            <select id="pCat"><option>Cucine</option><option>Soggiorno</option><option>Camera</option><option>Bagno</option><option>Elettrodomestici</option><option selected>Bellezza</option><option>Abbigliamento</option><option>Elettronica</option><option>Bambini</option></select></div>
-          <div><label>Magazzino</label><input id="pStock" type="number" min="0" value="10" required></div>
-          <button class="btn" type="submit">Aggiungi</button>
+        <h2>Catalogo CasaFacile</h2>
+        <p class="sub">Fonte: <a href="index.html">index.html — negozio pubblico con 476 prodotti</a>. L’import legge le schede dalla stessa cartella e le salva in locale.</p>
+        <div class="actions"><button class="btn" onclick="importCatalog()">Importa / aggiorna da index (476)</button><button class="btn ghost" onclick="exportCsv('products')">Scarica prodotti CSV</button></div>
+        <p class="sub" id="importStatus2" style="margin-top:10px"></p>
+      </div>
+      <div class="panel">
+        <h2 id="productFormTitle">Aggiungi prodotto manuale</h2>
+        <form class="form-grid" onsubmit="saveProduct(event)">
+          <input type="hidden" id="pEditId">
+          <div class="wide"><label for="pName">Nome</label><input id="pName" placeholder="Es. Crema viso 50 ml" required></div>
+          <div><label for="pPrice">Prezzo €</label><input id="pPrice" type="number" min="0" step="0.01" placeholder="14.90" required></div>
+          <div><label for="pCat">Categoria</label><select id="pCat"><option>cucine</option><option>soggiorno</option><option>camera</option><option>bagno</option><option>elettrodomestici</option><option selected>bellezza</option><option>abbigliamento</option><option>elettronica</option><option>bambini</option><option>personalizzati</option><option>partner</option><option>vetrina15</option></select></div>
+          <div><label for="pStock">Magazzino</label><input id="pStock" type="number" min="0" value="10" required></div>
+          <div><button class="btn" type="submit">Salva prodotto</button></div>
         </form>
       </div>
-      <div class="panel"><h2>I tuoi prodotti</h2><div id="productTable"></div></div>
+      <div class="panel">
+        <div class="toolbar"><div><label for="productSearch">Cerca prodotti</label><input id="productSearch" placeholder="Nome o categoria…" oninput="renderProducts()"></div></div>
+        <h2>I tuoi prodotti <span class="sub" id="productCount"></span></h2>
+        <div id="productTable"></div>
+      </div>
+    </section>
+
+    <section id="view-customers" class="hidden">
+      <div class="panel">
+        <h2 id="customerFormTitle">Aggiungi cliente</h2>
+        <form class="form-grid" onsubmit="saveCustomer(event)">
+          <input type="hidden" id="cEditId">
+          <div class="wide"><label for="cName">Nome</label><input id="cName" placeholder="Nome cliente" required></div>
+          <div><label for="cPhone">Telefono / WhatsApp</label><input id="cPhone" placeholder="333 000 0000"></div>
+          <div><label for="cEmail">Email</label><input id="cEmail" type="email" placeholder="nome@email.it"></div>
+          <div class="wide"><label for="cNote">Note</label><input id="cNote" placeholder="Preferenze, indirizzo, note consegna…"></div>
+          <div><button class="btn" type="submit">Salva cliente</button></div>
+        </form>
+      </div>
+      <div class="panel"><h2>Clienti</h2><div id="customerTable"></div>
+        <div class="actions"><button class="btn ghost" onclick="exportCsv('customers')">Scarica clienti CSV</button></div>
+      </div>
     </section>
 
     <section id="view-orders" class="hidden">
+      <div class="panel">
+        <h2 id="orderFormTitle">Aggiungi ordine</h2>
+        <form class="form-grid" onsubmit="saveOrder(event)">
+          <input type="hidden" id="oEditId">
+          <div><label for="oCustomer">Cliente</label><input id="oCustomer" list="customerNames" placeholder="Nome cliente" required><datalist id="customerNames"></datalist></div>
+          <div class="wide"><label for="oItem">Prodotto / descrizione</label><input id="oItem" placeholder="Es. Lampada orsetto" required></div>
+          <div><label for="oTotal">Totale €</label><input id="oTotal" type="number" min="0" step="0.01" placeholder="24.99" required></div>
+          <div><label for="oStatus">Stato</label><select id="oStatus"><option>Nuovo</option><option>Confermato</option><option>Spedito</option><option>Consegnato</option><option>Annullato</option></select></div>
+          <div><button class="btn" type="submit">Salva ordine</button></div>
+        </form>
+      </div>
       <div class="panel"><h2>Tutti gli ordini</h2><div id="orderTable"></div>
-        <p style="margin-top:14px"><button class="btn ghost" onclick="exportOrders()">Scarica ordini in CSV</button></p></div>
+        <div class="actions"><button class="btn ghost" onclick="exportCsv('orders')">Scarica ordini CSV</button></div>
+      </div>
     </section>
 
     <section id="view-stats" class="hidden">
-      <div class="panel"><h2>Vendite ultimi 7 giorni</h2><div class="bars" id="bars"></div></div>
-      <div class="panel"><h2>Categorie più vendute</h2>
-        <table><tr><th>Categoria</th><th>Ordini</th><th>Incasso</th></tr>
-        <tr><td>Bellezza</td><td>86</td><td>1.842 €</td></tr>
-        <tr><td>Elettronica</td><td>54</td><td>4.310 €</td></tr>
-        <tr><td>Cucine</td><td>21</td><td>9.640 €</td></tr>
-        <tr><td>Abbigliamento</td><td>73</td><td>2.205 €</td></tr></table>
+      <div class="panel"><h2>Ordini registrati per stato</h2><div class="bars" id="bars"></div><p class="sub">Statistiche calcolate solo dagli ordini salvati in questa dashboard demo.</p></div>
+      <div class="panel"><h2>Prodotti per categoria</h2><div id="catStats"></div></div>
+    </section>
+
+    <section id="view-plan" class="hidden">
+      <div class="panel">
+        <h2>Piani CasaFacile SaaS</h2>
+        <p class="sub">Prezzi allineati in tutta la demo. Ora è attiva solo la <strong>prova gratuita locale</strong>: nessuna carta, nessun addebito e nessun pagamento collegato.</p>
+        <div class="plans" style="margin-top:16px">
+          <div class="plan"><h3>Base</h3><div class="price">19 €<small>/mese</small></div><ul><li>Fino a 100 prodotti</li><li>Clienti e ordini</li><li>Export CSV</li><li>Supporto email</li></ul></div>
+          <div class="plan featured"><span class="pill">Consigliato</span><h3>Pro</h3><div class="price">49 €<small>/mese</small></div><ul><li>Prodotti illimitati</li><li>Import catalogo CasaFacile 476</li><li>Statistiche e magazzino</li><li>Pagamenti con carta*</li></ul></div>
+          <div class="plan"><h3>Business</h3><div class="price">99 €<small>/mese</small></div><ul><li>Multi-negozio</li><li>Utenti team</li><li>Automazioni e notifiche*</li><li>Supporto prioritario</li></ul></div>
+        </div>
+        <p class="sub" style="margin-top:14px">* Funzioni previste nella versione reale con backend/pagamenti; nella demo gratuita non sono attive. Piano attuale: <strong>Prova gratuita demo</strong> (valore Pro 49 €/mese, 0 € ora).</p>
+        <div class="actions"><button class="btn" onclick="alert('Demo gratuita attiva: nessun pagamento da fare ora. Base 19 €/mese, Pro 49 €/mese, Business 99 €/mese saranno attivabili solo nella versione reale, con conferma esplicita.')">Piano demo gratuito attivo</button></div>
+      </div>
+      <div class="panel">
+        <h2>Sincronizzazione manuale tra telefoni</h2>
+        <p class="sub">Copia prodotti, clienti e ordini in un codice e incollalo nell’altro telefono. Non inviare il codice a persone non autorizzate.</p>
+        <div class="actions"><button class="btn" onclick="exportData()">Copia dati</button><button class="btn ghost" onclick="importData()">Incolla dati</button><button class="btn danger" onclick="resetDemo()">Azzera dati demo</button></div>
       </div>
     </section>
 
-    <section id="view-suppliers" class="hidden"><div class="panel"><h2>Fornitori attivi e consigliati</h2><table><tr><th>Fornitore</th><th>Categoria</th><th>Costi</th><th>Stato</th></tr><tr><td>Hoplix</td><td>Personalizzati Napoli</td><td>T-shirt 7,90€ · Felpa 17,90€ · Tazza 5,50€ · Sped. 4,95€</td><td>Attivo gratuito</td></tr><tr><td>Printify</td><td>Tazza/T-shirt/Poster Napoli</td><td>5,12€ / 7,80€ / 6,17€ + spedizione</td><td>Bozze pronte</td></tr><tr><td>Selfnamed</td><td>Bellezza CasaFacile</td><td>Siero 12,90€ · Patch 13,40€ · Labbra 17€ · -15% primo ordine</td><td>Attivo gratuito</td></tr><tr><td>1Style</td><td>Bellezza Italia</td><td>161 prodotti · Sped. 8€ · Gratis sopra 30-40€</td><td>Attivo gratuito</td></tr><tr><td>Awin / Amazon</td><td>Offerte partner</td><td>Avilia 10-15% · De'Longhi 7% · Amazon casa 5%</td><td>Da completare</td></tr><tr><td>CJ / YesStyle</td><td>Cina UE / Giappone beauty</td><td>Solo stock UE e affiliazione sicura</td><td>Ricerca pronta</td></tr></table></div></section>
-<section id="view-marketing" class="hidden"><div class="panel"><h2>Marketing e Google</h2><p class="sub">Checklist per uscire subito su Google e vendere su WhatsApp.</p><table><tr><th>Passo</th><th>Stato</th></tr><tr><td>Dominio casafacileshop.it</td><td>Domani dopo ricarica 20€</td></tr><tr><td>Google Search Console + sitemap</td><td>Pronto da registrare</td></tr><tr><td>Profilo Google Business Napoli Centrale</td><td>Da creare</td></tr><tr><td>WhatsApp Business + gruppo ordini</td><td>Da attivare sul telefono</td></tr><tr><td>Foto prodotti, prezzi e colori</td><td>89 schede complete</td></tr><tr><td>Copertina Natale e pubblicità Napoli</td><td>Pronta</td></tr></table><p style="margin-top:14px"><button class="btn" onclick="navigator.clipboard&&navigator.clipboard.writeText('CasaFacile Shop Napoli: casa, bellezza e regali personalizzati. Guarda il negozio: https://giuseppegranata1978-maker.github.io/negozio-online/');alert('Testo pubblicità copiato')">Copia testo pubblicità</button></p></div></section>
-<section id="view-plan" class="hidden">
-      <div class="panel">
-        <div class="plan-row">
-          <div><h2>Piano Pro</h2><p class="sub">Prodotti illimitati, pagamenti con carta, magazzino e statistiche.</p></div>
-          <div style="font-size:2rem;font-weight:950">49 €<small>/mese</small></div>
-        </div>
-        <p style="margin-top:16px"><span class="pill">Prova gratuita attiva</span> <span class="sub">14 giorni, nessuna carta richiesta.</span></p>
-        <p style="margin-top:18px"><button class="btn" onclick="alert('Nella versione reale qui collegheremo il pagamento con carta.')">Attiva il piano Pro</button>
-        <button class="btn ghost" onclick="alert('Piano Base: 19 €/mese. Piano Business: 99 €/mese.')">Vedi altri piani</button></p>
+    <section id="view-legal" class="hidden">
+      <div class="panel" id="privacy">
+        <h2>Privacy — versione demo</h2>
+        <p>Questa dashboard è una dimostrazione gratuita. Login, prodotti, clienti e ordini sono salvati con <strong>localStorage</strong> solo nel browser/dispositivo usato. La password demo non viene salvata né inviata. Non sono attivi account reali, backend, pagamenti, analytics o invii email.</p>
+        <p style="margin-top:10px">Non inserire dati sensibili reali finché non saranno attivi backend sicuro, informativa privacy completa, responsabile del trattamento, tempi di conservazione e diritti degli interessati. Puoi cancellare i dati demo dal browser o con “Azzera dati demo” nella sezione Piani.</p>
       </div>
-      <div class="panel" style="margin-top:18px">
-        <h2>Gestione da due telefoni</h2>
-        <p class="sub">Sincronizza prodotti e ordini tra i due telefoni: su un telefono tocca "Copia dati", manda il codice all'altro telefono e lì tocca "Incolla dati".</p>
-        <p style="margin-top:14px"><button class="btn" onclick="exportData()">Copia dati per l'altro telefono</button>
-        <button class="btn ghost" onclick="importData()">Incolla dati dall'altro telefono</button></p>
+      <div class="panel" id="termini">
+        <h2>Termini — versione demo</h2>
+        <p>La demo serve a provare interfaccia, import catalogo CasaFacile da 476 prodotti, gestione clienti/ordini ed export CSV. Prezzi piani mostrati: <strong>Base 19 €/mese, Pro 49 €/mese, Business 99 €/mese</strong>; nessun piano a pagamento è attivabile da questa pagina e nessun importo viene addebitato.</p>
+        <p style="margin-top:10px">Disponibilità, prezzi finali, spedizioni, resi e condizioni di vendita dei prodotti vanno confermati nel negozio/WhatsApp prima del pagamento. Prima di vendite regolari servono verifiche fiscali/legali, termini di vendita, privacy/cookie e pagamenti reali.</p>
       </div>
     </section>
+
+    <footer>CasaFacile Shop SaaS demo gratuita · Catalogo pubblico: <a href="index.html">index.html (476 prodotti)</a> · Dati solo locali.</footer>
   </main>
 </div>
 
 <script>
-const euro=n=>Number(n).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
-let products=JSON.parse(localStorage.getItem("saasProducts")||"null")||[
-  {name:"Crema viso idratante 50 ml",price:14.90,cat:"Bellezza",stock:48},
-  {name:"Siero viso vitamina C 30 ml",price:19.90,cat:"Bellezza",stock:35},
-  {name:"Cucina componibile 180 cm",price:572.05,cat:"Cucine",stock:4},
-  {name:"Smartphone 128 GB",price:199,cat:"Elettronica",stock:12},
-  {name:"Felpa con cappuccio unisex",price:24.90,cat:"Abbigliamento",stock:60}
-];
-let orders=JSON.parse(localStorage.getItem("saasOrders")||"null")||[
-  {id:"#1042",customer:"Maria R.",item:"Crema viso + Siero vitamina C",total:34.80,status:"Nuovo"},
-  {id:"#1041",customer:"Luca B.",item:"Auricolari wireless",total:39.90,status:"Spedito"},
-  {id:"#1040",customer:"Anna S.",item:"Divano 3 posti",total:399,status:"Consegnato"},
-  {id:"#1039",customer:"Paolo M.",item:"Peluche gigante 80 cm",total:24.90,status:"Nuovo"}
-];
-function save(){localStorage.setItem("saasProducts",JSON.stringify(products));localStorage.setItem("saasOrders",JSON.stringify(orders));}
+const $=id=>document.getElementById(id);
+const euro=n=>Number(n||0).toLocaleString("it-IT",{style:"currency",currency:"EUR"});
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+function load(key,fallback){try{const v=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(v)?v:fallback;}catch(e){return fallback;}}
+let products=load("saasProductsV2",[]);
+let customers=load("saasCustomersV2",[
+  {id:"demo-c1",name:"Cliente demo",phone:"",email:"",note:"Esempio: modifica o elimina liberamente."}
+]);
+let orders=load("saasOrdersV2",[
+  {id:"demo-o1",code:"#DEMO-1",customer:"Cliente demo",item:"Ordine di esempio CasaFacile",total:24.99,status:"Nuovo",date:new Date().toISOString().slice(0,10)}
+]);
+let catalogCount=Number(localStorage.getItem("saasCatalogCount")||476);
+function save(){
+  localStorage.setItem("saasProductsV2",JSON.stringify(products));
+  localStorage.setItem("saasCustomersV2",JSON.stringify(customers));
+  localStorage.setItem("saasOrdersV2",JSON.stringify(orders));
+  localStorage.setItem("saasCatalogCount",String(catalogCount));
+}
+function legalHtml(){
+  return "<strong>Privacy demo:</strong> dati solo in localStorage su questo dispositivo; password non salvata; nessun backend/pagamento/analytics.<br><strong>Termini demo:</strong> prova gratuita; piani Base 19 €/mese, Pro 49 €/mese, Business 99 €/mese non attivabili/addebitabili da questa pagina.";
+}
+function showLegal(e){
+  if(e)e.preventDefault();
+  const box=$("legalBox");box.innerHTML=legalHtml();box.classList.remove("hidden");box.scrollIntoView({behavior:"smooth",block:"center"});
+}
 function login(e){
   e.preventDefault();
-  const shop=document.getElementById("shopName").value.trim();
-  localStorage.setItem("saasShop",shop);
+  const shop=$("shopName").value.trim()||"CasaFacile Shop";
+  const email=$("email").value.trim();
+  localStorage.setItem("saasSessionV2",JSON.stringify({shop,email,plan:"Prova gratuita demo",loginAt:new Date().toISOString()}));
+  $("password").value="";
   enter();
 }
 function enter(){
-  const shop=localStorage.getItem("saasShop");
-  if(!shop)return;
-  document.getElementById("loginView").classList.add("hidden");
-  document.getElementById("appView").classList.remove("hidden");
-  document.getElementById("hello").textContent="Ciao, "+shop+"!";
-  document.getElementById("shopLabel").textContent="Dashboard del tuo negozio · Piano Pro in prova gratuita";
-  renderAll();
+  let session=null;try{session=JSON.parse(localStorage.getItem("saasSessionV2")||"null");}catch(e){}
+  if(!session||!session.shop)return false;
+  $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");
+  $("hello").textContent="Ciao, "+session.shop+"!";
+  $("shopLabel").textContent=(session.email?session.email+" · ":"")+"Prova gratuita demo locale · Catalogo CasaFacile "+catalogCount+" prodotti";
+  renderAll();return true;
 }
-function logout(){localStorage.removeItem("saasShop");location.reload();}
+function logout(){localStorage.removeItem("saasSessionV2");location.reload();}
 function showView(name,btn){
-  ["home","products","orders","stats","suppliers","marketing","plan"].forEach(v=>document.getElementById("view-"+v).classList.toggle("hidden",v!==name));
-  document.querySelectorAll(".menu button").forEach(b=>b.classList.remove("active"));
-  if(btn)btn.classList.add("active");
+  ["home","products","customers","orders","stats","plan","legal"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==name));
+  document.querySelectorAll(".menu button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
+  window.scrollTo({top:0,behavior:"smooth"});
 }
-function statusPill(s){return `<span class="pill ${s==="Nuovo"?"wait":s==="Spedito"?"ship":""}">${s}</span>`;}
-function ordersHtml(list){
-  return `<table><tr><th>Ordine</th><th>Cliente</th><th>Prodotto</th><th>Totale</th><th>Stato</th><th></th></tr>`+
-  list.map((o,i)=>`<tr><td>${o.id}</td><td>${o.customer}</td><td>${o.item}</td><td>${euro(o.total)}</td><td>${statusPill(o.status)}</td>
-  <td><button class="btn ghost small" onclick="nextStatus(${orders.indexOf(o)})">Avanza</button></td></tr>`).join("")+`</table>`;
+function statusPill(s){return '<span class="pill '+(s==="Nuovo"?"wait":s==="Spedito"||s==="Confermato"?"ship":"")+'">'+esc(s)+"</span>";}
+function table(headers,rows,empty){
+  if(!rows.length)return '<div class="empty">'+esc(empty)+"</div>";
+  return '<div class="table-wrap"><table><tr>'+headers.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr>"+rows.join("")+"</table></div>";
 }
-function nextStatus(i){
-  const flow=["Nuovo","Spedito","Consegnato"];
-  const cur=flow.indexOf(orders[i].status);
-  if(cur<2)orders[i].status=flow[cur+1];
-  save();renderAll();
+function ordersHtml(list,actions){
+  return table(["Ordine","Cliente","Prodotto","Totale","Stato","Azioni"],list.map(o=>
+    "<tr><td>"+esc(o.code||o.id)+"</td><td>"+esc(o.customer)+"</td><td>"+esc(o.item)+"</td><td>"+euro(o.total)+"</td><td>"+statusPill(o.status)+"</td><td>"+
+    (actions?'<button class="btn ghost small" onclick="editOrder(\''+o.id+'\')">Modifica</button> <button class="btn ghost small" onclick="nextStatus(\''+o.id+'\')">Avanza</button> <button class="btn danger small" onclick="removeOrder(\''+o.id+'\')">Elimina</button>':"")+
+    "</td></tr>"),"Nessun ordine registrato.");
+}
+function renderProducts(){
+  const q=($("productSearch").value||"").toLowerCase().trim();
+  const filtered=products.filter(p=>!q||(p.name+" "+p.cat).toLowerCase().includes(q));
+  $("productCount").textContent="· "+products.length+" salvati"+(q?" · "+filtered.length+" risultati":"")+" · catalogo pubblico "+catalogCount;
+  const shown=filtered.slice(0,80);
+  $("productTable").innerHTML=table(["Foto","Prodotto","Categoria","Prezzo","Magazzino","Azioni"],shown.map(p=>
+    "<tr><td>"+(p.img?'<img loading="lazy" src="'+esc(p.img)+'" alt="">':"—")+"</td><td><strong>"+esc(p.name)+"</strong>"+(p.source?'<br><span class="sub">'+esc(p.source)+"</span>":"")+"</td><td>"+esc(p.cat)+"</td><td>"+euro(p.price)+"</td><td>"+esc(p.stock??"—")+"</td>"+
+    '<td><button class="btn ghost small" onclick="editProduct(\''+p.id+'\')">Modifica</button> <button class="btn danger small" onclick="removeProduct(\''+p.id+'\')">Elimina</button></td></tr>'),
+    "Nessun prodotto salvato. Tocca “Importa / aggiorna da index (476)”."
+  )+(filtered.length>shown.length?'<p class="sub" style="margin-top:10px">Mostrati primi '+shown.length+" di "+filtered.length+": usa la ricerca per restringere.</p>":"");
+}
+function renderCustomers(){
+  $("customerNames").innerHTML=customers.map(c=>'<option value="'+esc(c.name)+'"></option>').join("");
+  $("customerTable").innerHTML=table(["Cliente","Telefono","Email","Note","Azioni"],customers.map(c=>
+    "<tr><td><strong>"+esc(c.name)+"</strong></td><td>"+esc(c.phone||"—")+"</td><td>"+esc(c.email||"—")+"</td><td>"+esc(c.note||"—")+"</td>"+
+    '<td><button class="btn ghost small" onclick="editCustomer(\''+c.id+'\')">Modifica</button> <button class="btn danger small" onclick="removeCustomer(\''+c.id+'\')">Elimina</button></td></tr>'),
+    "Nessun cliente salvato.");
+}
+function renderStats(){
+  const states=["Nuovo","Confermato","Spedito","Consegnato","Annullato"];
+  const counts=states.map(s=>orders.filter(o=>o.status===s).length);
+  const max=Math.max(1,...counts);
+  $("bars").innerHTML=states.map((s,i)=>'<div class="bar-col"><div class="bar" style="height:'+Math.round(counts[i]/max*135+4)+'px"></div>'+esc(s)+"<br><strong>"+counts[i]+"</strong></div>").join("");
+  const byCat={};products.forEach(p=>byCat[p.cat]=(byCat[p.cat]||0)+1);
+  const rows=Object.entries(byCat).sort((a,b)=>b[1]-a[1]).map(([cat,n])=>"<tr><td>"+esc(cat)+"</td><td>"+n+"</td></tr>");
+  $("catStats").innerHTML=table(["Categoria","Prodotti"],rows,"Importa il catalogo per vedere le categorie.");
 }
 function renderAll(){
-  document.getElementById("kProducts").textContent=products.length;
-  document.getElementById("kOrders").textContent=orders.length+124;
-  document.getElementById("kSales").textContent=euro(orders.reduce((s,o)=>s+o.total,0)+12480);
-  document.getElementById("homeOrders").innerHTML=ordersHtml(orders.slice(0,3));
-  document.getElementById("orderTable").innerHTML=ordersHtml(orders);
-  document.getElementById("productTable").innerHTML=
-    `<table><tr><th>Prodotto</th><th>Categoria</th><th>Prezzo</th><th>Magazzino</th><th></th></tr>`+
-    products.map((p,i)=>`<tr><td><strong>${p.name}</strong></td><td>${p.cat}</td><td>${euro(p.price)}</td><td>${p.stock}</td>
-    <td><button class="btn ghost small" onclick="removeProduct(${i})">Elimina</button></td></tr>`).join("")+`</table>`;
-  const days=[["Lun",420],["Mar",610],["Mer",540],["Gio",780],["Ven",920],["Sab",1150],["Dom",860]];
-  const max=Math.max(...days.map(d=>d[1]));
-  document.getElementById("bars").innerHTML=days.map(d=>
-    `<div class="bar-col"><div class="bar" style="height:${Math.round(d[1]/max*140)}px"></div>${d[0]}<br><strong>${euro(d[1])}</strong></div>`).join("");
+  save();
+  $("kProducts").textContent=products.length;
+  $("kOrders").textContent=orders.length;
+  $("kCustomers").textContent=customers.length;
+  $("kSales").textContent=euro(orders.filter(o=>o.status!=="Annullato").reduce((s,o)=>s+Number(o.total||0),0));
+  $("homeOrders").innerHTML=ordersHtml(orders.slice(0,4),false);
+  $("orderTable").innerHTML=ordersHtml(orders,true);
+  renderProducts();renderCustomers();renderStats();
+  const msg=products.length?("Catalogo locale: "+products.length+" prodotti salvati · fonte index.html ("+catalogCount+" prodotti)."):"Catalogo non ancora importato: tocca Importa per leggere i 476 prodotti da index.html.";
+  $("importStatus").textContent=msg;$("importStatus2").textContent=msg;
 }
-function addProduct(e){
+async function importCatalog(){
+  const buttons=document.querySelectorAll("button");buttons.forEach(b=>b.disabled=true);
+  $("importStatus").textContent="Importazione da index.html in corso…";$("importStatus2").textContent="Importazione da index.html in corso…";
+  try{
+    const res=await fetch("index.html",{cache:"no-store"});
+    if(!res.ok)throw new Error("index.html non raggiungibile ("+res.status+")");
+    const html=await res.text();
+    const match=html.match(/const\s+products\s*=\s*(\[[\s\S]*?\n\]);/);
+    if(!match)throw new Error("Array prodotti non trovato in index.html");
+    const imported=Function('"use strict";return ('+match[1]+");")();
+    if(!Array.isArray(imported)||!imported.length)throw new Error("Catalogo vuoto");
+    catalogCount=imported.length;
+    const manual=products.filter(p=>p.source==="Manuale");
+    products=imported.map(p=>({id:"cf-"+p.id,cfId:p.id,name:p.name,cat:p.cat,price:Number(p.price||0),old:Number(p.old||0),stock:"—",img:p.img||"",source:"CasaFacile index · CF-"+p.id})).concat(manual);
+    renderAll();
+    alert("Importati "+catalogCount+" prodotti da index.html. Catalogo pubblico: index.html ("+catalogCount+" prodotti).");
+  }catch(err){
+    const msg="Import non riuscito: "+err.message+". Apri la dashboard dalla stessa cartella del negozio oppure usa il link index.html (476 prodotti).";
+    $("importStatus").textContent=msg;$("importStatus2").textContent=msg;alert(msg);
+  }finally{buttons.forEach(b=>b.disabled=false);}
+}
+function saveProduct(e){
   e.preventDefault();
-  products.unshift({
-    name:document.getElementById("pName").value.trim(),
-    price:parseFloat(document.getElementById("pPrice").value),
-    cat:document.getElementById("pCat").value,
-    stock:parseInt(document.getElementById("pStock").value,10)
-  });
-  e.target.reset();document.getElementById("pStock").value=10;
-  save();renderAll();
-  alert("Prodotto aggiunto al catalogo.");
+  const id=$("pEditId").value||uid();
+  const data={id,name:$("pName").value.trim(),price:parseFloat($("pPrice").value)||0,cat:$("pCat").value,stock:parseInt($("pStock").value,10)||0,img:(products.find(p=>p.id===id)||{}).img||"",source:(products.find(p=>p.id===id)||{}).source||"Manuale"};
+  const i=products.findIndex(p=>p.id===id);if(i>=0)products[i]=data;else products.unshift(data);
+  e.target.reset();$("pEditId").value="";$("pStock").value=10;$("productFormTitle").textContent="Aggiungi prodotto manuale";renderAll();
 }
-function removeProduct(i){products.splice(i,1);save();renderAll();}
-enter();
-
+function editProduct(id){const p=products.find(x=>x.id===id);if(!p)return;$("pEditId").value=p.id;$("pName").value=p.name;$("pPrice").value=p.price;$("pCat").value=p.cat;$("pStock").value=isNaN(Number(p.stock))?10:p.stock;$("productFormTitle").textContent="Modifica prodotto";showView("products");$("pName").focus();}
+function removeProduct(id){if(!confirm("Eliminare questo prodotto dalla dashboard locale?"))return;products=products.filter(p=>p.id!==id);renderAll();}
+function saveCustomer(e){
+  e.preventDefault();const id=$("cEditId").value||uid();
+  const data={id,name:$("cName").value.trim(),phone:$("cPhone").value.trim(),email:$("cEmail").value.trim(),note:$("cNote").value.trim()};
+  const i=customers.findIndex(c=>c.id===id);if(i>=0)customers[i]=data;else customers.unshift(data);
+  e.target.reset();$("cEditId").value="";$("customerFormTitle").textContent="Aggiungi cliente";renderAll();
+}
+function editCustomer(id){const c=customers.find(x=>x.id===id);if(!c)return;$("cEditId").value=c.id;$("cName").value=c.name;$("cPhone").value=c.phone||"";$("cEmail").value=c.email||"";$("cNote").value=c.note||"";$("customerFormTitle").textContent="Modifica cliente";showView("customers");$("cName").focus();}
+function removeCustomer(id){if(!confirm("Eliminare questo cliente dalla dashboard locale?"))return;customers=customers.filter(c=>c.id!==id);renderAll();}
+function saveOrder(e){
+  e.preventDefault();const id=$("oEditId").value||uid();const old=orders.find(o=>o.id===id);
+  const data={id,code:old?old.code:"#"+Math.floor(1000+Math.random()*9000),customer:$("oCustomer").value.trim(),item:$("oItem").value.trim(),total:parseFloat($("oTotal").value)||0,status:$("oStatus").value,date:old?old.date:new Date().toISOString().slice(0,10)};
+  const i=orders.findIndex(o=>o.id===id);if(i>=0)orders[i]=data;else orders.unshift(data);
+  if(data.customer&&!customers.some(c=>c.name.toLowerCase()===data.customer.toLowerCase()))customers.unshift({id:uid(),name:data.customer,phone:"",email:"",note:"Creato da ordine "+data.code});
+  e.target.reset();$("oEditId").value="";$("orderFormTitle").textContent="Aggiungi ordine";renderAll();
+}
+function editOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;$("oEditId").value=o.id;$("oCustomer").value=o.customer;$("oItem").value=o.item;$("oTotal").value=o.total;$("oStatus").value=o.status;$("orderFormTitle").textContent="Modifica ordine "+(o.code||"");showView("orders");$("oCustomer").focus();}
+function removeOrder(id){if(!confirm("Eliminare questo ordine dalla dashboard locale?"))return;orders=orders.filter(o=>o.id!==id);renderAll();}
+function nextStatus(id){
+  const flow=["Nuovo","Confermato","Spedito","Consegnato"];const o=orders.find(x=>x.id===id);if(!o)return;
+  const i=flow.indexOf(o.status);if(i>=0&&i<flow.length-1)o.status=flow[i+1];renderAll();
+}
+function downloadCsv(filename,rows){
+  const csv=rows.map(r=>r.map(x=>'"'+String(x??"").replace(/"/g,'""')+'"').join(";")).join("\r\n");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv;charset=utf-8"}));a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+}
+function exportCsv(kind){
+  if(kind==="products")downloadCsv("casafacile-prodotti.csv",[["ID","Nome","Categoria","Prezzo EUR","Prezzo barrato EUR","Magazzino","Foto","Fonte"],...products.map(p=>[p.cfId||p.id,p.name,p.cat,String(p.price).replace(".",","),String(p.old||"").replace(".",","),p.stock,p.img,p.source||""])]);
+  if(kind==="customers")downloadCsv("casafacile-clienti.csv",[["Nome","Telefono","Email","Note"],...customers.map(c=>[c.name,c.phone,c.email,c.note])]);
+  if(kind==="orders")downloadCsv("casafacile-ordini.csv",[["Ordine","Data","Cliente","Prodotto","Totale EUR","Stato"],...orders.map(o=>[o.code||o.id,o.date||"",o.customer,o.item,String(o.total).replace(".",","),o.status])]);
+}
 function exportData(){
-  const code=btoa(unescape(encodeURIComponent(JSON.stringify({products,orders}))));
-  if(navigator.clipboard){navigator.clipboard.writeText(code).then(()=>alert("Dati copiati. Incollali in un messaggio all'altro telefono."));}
-  else prompt("Copia questo codice e mandalo all'altro telefono:",code);
+  const code=btoa(unescape(encodeURIComponent(JSON.stringify({products,customers,orders,catalogCount}))));
+  if(navigator.clipboard)navigator.clipboard.writeText(code).then(()=>alert("Dati copiati. Incollali nell’altro telefono."),()=>prompt("Copia questo codice:",code));
+  else prompt("Copia questo codice e mandalo all’altro telefono:",code);
 }
 function importData(){
-  const code=prompt("Incolla qui il codice ricevuto dall'altro telefono:");
-  if(!code)return;
+  const code=prompt("Incolla qui il codice ricevuto dall’altro telefono:");if(!code)return;
   try{
     const data=JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
-    if(!Array.isArray(data.products)||!Array.isArray(data.orders))throw 0;
-    products=data.products;orders=data.orders;save();renderAll();
-    alert("Dati sincronizzati su questo telefono.");
+    if(!Array.isArray(data.products)||!Array.isArray(data.orders))throw new Error("formato");
+    products=data.products;customers=Array.isArray(data.customers)?data.customers:customers;orders=data.orders;catalogCount=Number(data.catalogCount||476);renderAll();alert("Dati sincronizzati su questo dispositivo.");
   }catch(e){alert("Codice non valido, riprova.");}
 }
-
-function exportOrders(){
-  const rows=[["Ordine","Cliente","Prodotto","Totale","Stato"],...orders.map(o=>[o.id,o.customer,o.item,String(o.total).replace(".",","),o.status])];
-  const csv=rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(";")).join("\n");
-  const a=document.createElement("a");
-  a.href=URL.createObjectURL(new Blob(["\ufeff"+csv],{type:"text/csv"}));
-  a.download="ordini-casaconvenienza.csv";a.click();
+function resetDemo(){
+  if(!confirm("Azzerare prodotti, clienti e ordini demo salvati in questo browser?"))return;
+  products=[];customers=[];orders=[];catalogCount=476;renderAll();alert("Dati demo azzerati. Puoi reimportare i 476 prodotti da index.html.");
 }
+enter();
 </script>
 </body>
 </html>
