@@ -3,17 +3,17 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CasaFacile Shop SaaS — Dashboard negozio (demo gratuita)</title>
-<meta name="description" content="Dashboard dimostrativa CasaFacile Shop: catalogo 476 prodotti, clienti, ordini ed export CSV. Dati salvati solo sul dispositivo.">
+<title>CasaFacile Pro — SaaS Napoli per negozi, live e WhatsApp</title>
+<meta name="description" content="CasaFacile Pro Napoli: catalogo 476 prodotti, live, WhatsApp, fornitori, campioni, clienti e ordini. Demo gratuita locale.">
 <style>
-:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--muted:#667085;--brand:#e8590c;--brand2:#f59f00;--dark:#14213d;--ok:#2b8a3e;--warn:#fff3bf;--line:#e8ecf3;--radius:18px;--shadow:0 10px 30px rgba(20,33,61,.10)}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1f2430;--muted:#667085;--brand:#ff7a1a;--brand2:#ffb020;--dark:#062a5e;--sea:#0077b6;--sky:#00b4d8;--ok:#2b8a3e;--warn:#fff3bf;--line:#e8ecf3;--radius:18px;--shadow:0 10px 30px rgba(20,33,61,.10)}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
 a{color:#b44a08;font-weight:750}.hidden{display:none!important}.sub{color:var(--muted)}
-.login-wrap{min-height:100dvh;display:grid;place-items:center;padding:18px;background:radial-gradient(900px 500px at 20% 0,#f59f0055,transparent),linear-gradient(150deg,var(--dark),#274690)}
+.login-wrap{min-height:100dvh;display:grid;place-items:center;padding:18px;background:radial-gradient(900px 500px at 15% 0,#ff7a1a66,transparent),radial-gradient(700px 420px at 90% 10%,#00b4d855,transparent),linear-gradient(150deg,#041b3d,var(--sea))}
 .login{background:#fff;border-radius:26px;padding:30px;width:min(450px,100%);box-shadow:var(--shadow)}
 .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:1.25rem;color:var(--ink)}
-.logo-mark{width:42px;height:42px;flex:0 0 42px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));display:grid;place-items:center;color:#fff}
+.logo-mark{width:48px;height:48px;flex:0 0 48px;border-radius:15px;background:linear-gradient(160deg,#062a5e,#0077b6 58%,#ff7a1a);display:grid;place-items:center;color:#fff;box-shadow:0 8px 20px rgba(0,119,182,.35);overflow:hidden}
 .logo b{color:var(--brand)}
 .login h1{font-size:1.65rem;line-height:1.15;margin:18px 0 6px;letter-spacing:-.02em}
 label{display:block;font-weight:750;margin:14px 0 6px}
@@ -37,7 +37,7 @@ h1.page{font-size:2rem;letter-spacing:-.03em;line-height:1.1}
 .card,.panel{background:var(--card);border-radius:var(--radius);padding:20px;box-shadow:0 5px 18px rgba(20,33,61,.07)}
 .panel{margin-bottom:18px}.panel h2{margin-bottom:12px}.panel h3{margin:16px 0 8px}
 .card .label{color:var(--muted);font-weight:750;font-size:.9rem}.card .value{font-size:1.85rem;font-weight:950;margin:3px 0}
-.hero{background:linear-gradient(135deg,var(--dark),#274690);color:#fff}.hero .sub{color:#dbe4ff}.hero h2{font-size:1.55rem}
+.hero{background:radial-gradient(520px 240px at 92% 0,#ff7a1a55,transparent),linear-gradient(135deg,#041b3d,#0077b6);color:#fff;position:relative;overflow:hidden}.hero:after{content:'';position:absolute;right:-30px;bottom:-55px;width:260px;height:130px;background:linear-gradient(135deg,transparent 49%,rgba(255,255,255,.16) 50%);clip-path:polygon(50% 0,100% 100%,0 100%)}.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:16px 0}.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px}.feature b{display:block;margin:6px 0}.feature span{font-size:1.5rem}.tag{display:inline-block;background:#e0f2fe;color:#075985;border-radius:999px;padding:3px 9px;font-weight:800;font-size:.8rem;margin:2px}.wa{background:#25d366!important;color:#063b1c!important}@media(max-width:900px){.feature-grid{grid-template-columns:1fr 1fr}}@media(max-width:540px){.feature-grid{grid-template-columns:1fr}}.hero .sub{color:#dbe4ff}.hero h2{font-size:1.55rem}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 table{width:100%;border-collapse:collapse;min-width:620px}
@@ -67,9 +67,9 @@ footer{color:var(--muted);font-size:.9rem;padding:8px 0 28px}
 <body>
 <div class="login-wrap" id="loginView">
   <form class="login" onsubmit="login(event)">
-    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>CasaFacile<b>Shop</b>&nbsp;SaaS</div>
-    <h1>Gestisci il tuo negozio online</h1>
-    <p class="sub">Catalogo CasaFacile da <strong>476 prodotti</strong>, clienti, ordini, statistiche ed export CSV.</p>
+    <div class="logo"><span class="logo-mark" aria-label="Logo Vesuvio CasaFacile Pro"><svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="46" cy="14" r="7" fill="#ffb020"/><path d="M8 48 26 20h12l18 28z" fill="#fff"/><path d="M26 20h12l4 7H22z" fill="#ff7a1a"/><path d="M30 27c2 5-2 7 1 12" stroke="#ff7a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 53c7-5 13 3 20-2s13 3 20-2 11 2 16-1v8H4z" fill="#00b4d8"/></svg></span>CasaFacile<b>Pro</b>&nbsp;Napoli</div>
+    <h1>Il SaaS unico per negozi, live e WhatsApp</h1>
+    <p class="sub">Da Napoli: catalogo <strong>476 prodotti</strong>, live di vendita, ordini WhatsApp, fornitori e campioni in un’unica dashboard.</p>
     <label for="shopName">Nome del negozio</label>
     <input id="shopName" value="CasaFacile Shop" autocomplete="organization" required>
     <label for="email">Email</label>
@@ -86,12 +86,16 @@ footer{color:var(--muted);font-size:.9rem;padding:8px 0 28px}
 
 <div class="app hidden" id="appView">
   <aside>
-    <div class="logo"><span class="logo-mark"><svg width="25" height="25" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 3l9 8.5V21h-6v-6H9v6H3z" fill="currentColor"/></svg></span>CasaFacile<b>Shop</b></div>
+    <div class="logo"><span class="logo-mark" aria-label="Logo Vesuvio CasaFacile Pro"><svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true"><circle cx="46" cy="14" r="7" fill="#ffb020"/><path d="M8 48 26 20h12l18 28z" fill="#fff"/><path d="M26 20h12l4 7H22z" fill="#ff7a1a"/><path d="M30 27c2 5-2 7 1 12" stroke="#ff7a1a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M4 53c7-5 13 3 20-2s13 3 20-2 11 2 16-1v8H4z" fill="#00b4d8"/></svg></span>CasaFacile<b>Pro</b></div>
     <nav class="menu" aria-label="Sezioni dashboard">
       <button data-view="home" class="active" onclick="showView('home',this)">📊 Panoramica</button>
       <button data-view="products" onclick="showView('products',this)">🛍️ Prodotti</button>
       <button data-view="customers" onclick="showView('customers',this)">👥 Clienti</button>
       <button data-view="orders" onclick="showView('orders',this)">🧾 Ordini</button>
+      <button data-view="live" onclick="showView('live',this)">🔴 Live</button>
+      <button data-view="whatsapp" onclick="showView('whatsapp',this)">💬 WhatsApp</button>
+      <button data-view="suppliers" onclick="showView('suppliers',this)">🏭 Fornitori</button>
+      <button data-view="samples" onclick="showView('samples',this)">🎁 Campioni</button>
       <button data-view="stats" onclick="showView('stats',this)">📈 Statistiche</button>
       <button data-view="plan" onclick="showView('plan',this)">💳 Piani</button>
       <button data-view="legal" onclick="showView('legal',this)">🔒 Privacy/Termini</button>
@@ -108,15 +112,20 @@ footer{color:var(--muted);font-size:.9rem;padding:8px 0 28px}
     <section id="view-home">
       <div class="panel hero">
         <span class="pill demo-pill">Demo gratuita locale</span>
-        <h2 style="margin-top:10px">CasaFacile Shop · catalogo 476 prodotti</h2>
-        <p class="sub">Importa le schede reali da <strong>index.html</strong>, gestisci clienti e ordini sul dispositivo ed esporta CSV. Nessun pagamento attivo in questa versione.</p>
+        <h2 style="margin-top:10px">CasaFacile Pro Napoli · vendi in live, ordina su WhatsApp</h2>
+        <p class="sub">Unico perché unisce negozio, live pomeridiane, catalogo fornitori, campioni gratuiti e ordini WhatsApp. Importa <strong>476 prodotti</strong> reali da index.html; nessun pagamento attivo nella demo.</p>
         <div class="actions">
           <button class="btn" onclick="importCatalog()">Importa 476 prodotti da index</button>
           <a class="btn ghost" href="index.html">Apri catalogo pubblico</a>
         </div>
         <p class="sub" id="importStatus" style="margin-top:10px"></p>
       </div>
-      <div class="cards">
+      <div class="feature-grid">
+        <div class="feature"><span>🔴</span><b>Live vendita</b><p class="sub">Scaletta prodotti, prezzi e codici CF da mostrare in diretta.</p><button class="btn ghost small" onclick="showView('live')">Apri live</button></div>
+        <div class="feature"><span>💬</span><b>Ordini WhatsApp</b><p class="sub">Messaggi pronti copia-incolla e link ordine per i due numeri negozio.</p><button class="btn ghost small" onclick="showView('whatsapp')">Apri WhatsApp</button></div>
+        <div class="feature"><span>🏭</span><b>Fornitori</b><p class="sub">Hertwill, Ankorstore, Faire, 1Style, MOOMO e stock per live.</p><button class="btn ghost small" onclick="showView('suppliers')">Apri fornitori</button></div>
+        <div class="feature"><span>🎁</span><b>Campioni gratis</b><p class="sub">Registro campioni richiesti/arrivati, solo gratuiti senza carta.</p><button class="btn ghost small" onclick="showView('samples')">Apri campioni</button></div>
+      </div><div class="cards">
         <div class="card"><div class="label">Incasso ordini registrati</div><div class="value" id="kSales">0 €</div><span class="sub">solo ordini in dashboard</span></div>
         <div class="card"><div class="label">Ordini</div><div class="value" id="kOrders">0</div><span class="sub">CRUD locale</span></div>
         <div class="card"><div class="label">Prodotti importati/gestiti</div><div class="value" id="kProducts">0</div><span class="sub">catalogo pubblico: 476</span></div>
@@ -184,6 +193,30 @@ footer{color:var(--muted);font-size:.9rem;padding:8px 0 28px}
       </div>
     </section>
 
+    
+    <section id="view-live" class="hidden">
+      <div class="panel hero"><span class="pill demo-pill">Live CasaFacile</span><h2 style="margin-top:10px">Prepara la diretta in 5 minuti</h2><p class="sub">Scegli prodotti dal catalogo, mostra codice CF e prezzo, fai ordinare su WhatsApp. Nessuna live viene avviata da questa pagina.</p></div>
+      <div class="panel"><h2>Scaletta live</h2><form class="form-grid" onsubmit="saveLive(event)"><div><label>Data/ora</label><input id="liveWhen" type="datetime-local"></div><div class="wide"><label>Titolo live</label><input id="liveTitle" placeholder="Es. Casa e bellezza prezzi live" required></div><div class="wide"><label>Prodotti / codici CF</label><input id="liveItems" placeholder="CF-222, CF-331, CF-444…"></div><div><button class="btn" type="submit">Salva scaletta</button></div></form><div id="liveList" style="margin-top:14px"></div></div>
+      <div class="panel"><h2>Testo annuncio live</h2><textarea id="liveText" rows="4">🔴 LIVE CasaFacile Shop Napoli: prodotti casa, cucina, bellezza e abbigliamento con foto e prezzi. Ordina su WhatsApp indicando codice CF e colore/taglia. Catalogo: https://giuseppegranata1978-maker.github.io/negozio-online/</textarea><div class="actions"><button class="btn" onclick="copyText('liveText')">Copia annuncio</button></div></div>
+    </section>
+
+    <section id="view-whatsapp" class="hidden">
+      <div class="panel"><h2>WhatsApp negozio</h2><p class="sub">Due numeri CasaFacile. Un link apre una sola chat: scegli il numero.</p><div class="actions"><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/393773758978?text=Ciao%20CasaFacile%20Shop%2C%20vorrei%20ordinare">WhatsApp 377 375 8978</a><a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/393314768595?text=Ciao%20CasaFacile%20Shop%2C%20vorrei%20ordinare">WhatsApp 331 476 8595</a></div></div>
+      <div class="panel"><h2>Messaggi pronti</h2><label>Conferma ordine</label><textarea id="waConfirm" rows="3">Grazie per l’ordine CasaFacile Shop. Confermo prodotto, colore/taglia e totale. Prima del pagamento verifichiamo disponibilità e spedizione.</textarea><div class="actions"><button class="btn ghost" onclick="copyText('waConfirm')">Copia conferma</button></div>
+      <label>Proposta SaaS a negozi</label><textarea id="waSaas" rows="4">Buongiorno, sono Giuseppe di CasaFacile Shop Napoli. Vi propongo CasaFacile Pro: dashboard semplice per catalogo, live, ordini e clienti WhatsApp. Prova gratis, senza carta. Demo: https://giuseppegranata1978-maker.github.io/negozio-online/saas.html</textarea><div class="actions"><button class="btn ghost" onclick="copyText('waSaas')">Copia proposta SaaS</button></div></div>
+    </section>
+
+    <section id="view-suppliers" class="hidden">
+      <div class="panel"><h2>Fornitori CasaFacile</h2><p class="sub">Registro operativo: nessun ordine o pagamento da questa pagina. Verifica sempre costo, spedizione Italia, minimo, IVA/VIES e reso prima di comprare.</p>
+      <div style="margin-top:12px"><span class="tag">Hertwill · stock UE</span><span class="tag">Ankorstore · brand Europa</span><span class="tag">Faire · Italia/Europa</span><span class="tag">1Style · Italia</span><span class="tag">MOOMO · abbigliamento live</span><span class="tag">Lottistock · stock bassissimo prezzo</span><span class="tag">WintageClub · vintage Napoli</span><span class="tag">Printful/Printify · personalizzati</span></div></div>
+      <div class="panel"><h2>Aggiungi fornitore</h2><form class="form-grid" onsubmit="saveSupplier(event)"><div class="wide"><label>Nome</label><input id="supName" required placeholder="Nome fornitore"></div><div><label>Categoria</label><input id="supCat" placeholder="Casa / moda / bellezza"></div><div class="wide"><label>Note condizioni</label><input id="supNote" placeholder="Minimo, spedizione Italia, reso…"></div><div><button class="btn" type="submit">Salva fornitore</button></div></form><div id="supplierList" style="margin-top:14px"></div></div>
+    </section>
+
+    <section id="view-samples" class="hidden">
+      <div class="panel"><h2>Campioni gratuiti</h2><p class="sub">Solo campioni veri gratuiti: niente carta, niente spedizione da pagare, niente abbonamenti.</p></div>
+      <div class="panel"><h2>Registro campioni</h2><form class="form-grid" onsubmit="saveSample(event)"><div class="wide"><label>Campione / marca</label><input id="sampleName" required placeholder="Es. CeraVe detergente"></div><div><label>Stato</label><select id="sampleStatus"><option>Richiesto</option><option>Confermato</option><option>Arrivato</option><option>Provato</option></select></div><div class="wide"><label>Note</label><input id="sampleNote" placeholder="Data richiesta, consegna stimata…"></div><div><button class="btn" type="submit">Salva campione</button></div></form><div id="sampleList" style="margin-top:14px"></div></div>
+    </section>
+
     <section id="view-stats" class="hidden">
       <div class="panel"><h2>Ordini registrati per stato</h2><div class="bars" id="bars"></div><p class="sub">Statistiche calcolate solo dagli ordini salvati in questa dashboard demo.</p></div>
       <div class="panel"><h2>Prodotti per categoria</h2><div id="catStats"></div></div>
@@ -191,15 +224,15 @@ footer{color:var(--muted);font-size:.9rem;padding:8px 0 28px}
 
     <section id="view-plan" class="hidden">
       <div class="panel">
-        <h2>Piani CasaFacile SaaS</h2>
+        <h2>Piani CasaFacile Pro</h2>
         <p class="sub">Prezzi allineati in tutta la demo. Ora è attiva solo la <strong>prova gratuita locale</strong>: nessuna carta, nessun addebito e nessun pagamento collegato.</p>
         <div class="plans" style="margin-top:16px">
-          <div class="plan"><h3>Base</h3><div class="price">19 €<small>/mese</small></div><ul><li>Fino a 100 prodotti</li><li>Clienti e ordini</li><li>Export CSV</li><li>Supporto email</li></ul></div>
-          <div class="plan featured"><span class="pill">Consigliato</span><h3>Pro</h3><div class="price">49 €<small>/mese</small></div><ul><li>Prodotti illimitati</li><li>Import catalogo CasaFacile 476</li><li>Statistiche e magazzino</li><li>Pagamenti con carta*</li></ul></div>
-          <div class="plan"><h3>Business</h3><div class="price">99 €<small>/mese</small></div><ul><li>Multi-negozio</li><li>Utenti team</li><li>Automazioni e notifiche*</li><li>Supporto prioritario</li></ul></div>
+          <div class="plan"><span class="pill">Attivo ora</span><h3>Gratis</h3><div class="price">0 €<small>/mese</small></div><ul><li>Demo locale completa</li><li>Catalogo 476 prodotti</li><li>Live, WhatsApp, fornitori, campioni</li><li>Clienti, ordini, export CSV</li></ul></div>
+          <div class="plan featured"><span class="pill">Consigliato</span><h3>Pro</h3><div class="price">19,99 €<small>/mese</small></div><ul><li>Account e database reali*</li><li>Prodotti illimitati</li><li>Live + WhatsApp + fornitori</li><li>Statistiche e magazzino</li></ul></div>
+          <div class="plan"><h3>Business</h3><div class="price">49,99 €<small>/mese</small></div><ul><li>Multi-negozio e team*</li><li>Pagamenti/abbonamenti*</li><li>Automazioni e notifiche*</li><li>Supporto prioritario</li></ul></div>
         </div>
-        <p class="sub" style="margin-top:14px">* Funzioni previste nella versione reale con backend/pagamenti; nella demo gratuita non sono attive. Piano attuale: <strong>Prova gratuita demo</strong> (valore Pro 49 €/mese, 0 € ora).</p>
-        <div class="actions"><button class="btn" onclick="alert('Demo gratuita attiva: nessun pagamento da fare ora. Base 19 €/mese, Pro 49 €/mese, Business 99 €/mese saranno attivabili solo nella versione reale, con conferma esplicita.')">Piano demo gratuito attivo</button></div>
+        <p class="sub" style="margin-top:14px">* Funzioni previste nella versione reale con backend/pagamenti; nella demo gratuita non sono attive. Piano attuale: <strong>Prova gratuita demo</strong> (0 € ora).</p>
+        <div class="actions"><button class="btn" onclick="alert('Demo gratuita attiva: nessun pagamento da fare ora. Gratis 0 €, Pro 19,99 €/mese, Business 49,99 €/mese saranno attivabili solo nella versione reale, con conferma esplicita.')">Piano demo gratuito attivo</button></div>
       </div>
       <div class="panel">
         <h2>Sincronizzazione manuale tra telefoni</h2>
@@ -216,12 +249,12 @@ footer{color:var(--muted);font-size:.9rem;padding:8px 0 28px}
       </div>
       <div class="panel" id="termini">
         <h2>Termini — versione demo</h2>
-        <p>La demo serve a provare interfaccia, import catalogo CasaFacile da 476 prodotti, gestione clienti/ordini ed export CSV. Prezzi piani mostrati: <strong>Base 19 €/mese, Pro 49 €/mese, Business 99 €/mese</strong>; nessun piano a pagamento è attivabile da questa pagina e nessun importo viene addebitato.</p>
+        <p>La demo serve a provare interfaccia, import catalogo CasaFacile da 476 prodotti, gestione clienti/ordini ed export CSV. Prezzi piani mostrati: <strong>Gratis 0 €, Pro 19,99 €/mese, Business 49,99 €/mese</strong>; nessun piano a pagamento è attivabile da questa pagina e nessun importo viene addebitato.</p>
         <p style="margin-top:10px">Disponibilità, prezzi finali, spedizioni, resi e condizioni di vendita dei prodotti vanno confermati nel negozio/WhatsApp prima del pagamento. Prima di vendite regolari servono verifiche fiscali/legali, termini di vendita, privacy/cookie e pagamenti reali.</p>
       </div>
     </section>
 
-    <footer>CasaFacile Shop SaaS demo gratuita · Catalogo pubblico: <a href="index.html">index.html (476 prodotti)</a> · Dati solo locali.</footer>
+    <footer>CasaFacile Pro Napoli · demo gratuita · Catalogo pubblico: <a href="index.html">index.html (476 prodotti)</a> · Dati solo locali.</footer>
   </main>
 </div>
 
@@ -246,7 +279,7 @@ function save(){
   localStorage.setItem("saasCatalogCount",String(catalogCount));
 }
 function legalHtml(){
-  return "<strong>Privacy demo:</strong> dati solo in localStorage su questo dispositivo; password non salvata; nessun backend/pagamento/analytics.<br><strong>Termini demo:</strong> prova gratuita; piani Base 19 €/mese, Pro 49 €/mese, Business 99 €/mese non attivabili/addebitabili da questa pagina.";
+  return "<strong>Privacy demo:</strong> dati solo in localStorage su questo dispositivo; password non salvata; nessun backend/pagamento/analytics.<br><strong>Termini demo:</strong> prova gratuita; piani Gratis 0 €, Pro 19,99 €/mese, Business 49,99 €/mese non attivabili/addebitabili da questa pagina.";
 }
 function showLegal(e){
   if(e)e.preventDefault();
@@ -258,7 +291,21 @@ function login(e){
   const email=$("email").value.trim();
   localStorage.setItem("saasSessionV2",JSON.stringify({shop,email,plan:"Prova gratuita demo",loginAt:new Date().toISOString()}));
   $("password").value="";
-  enter();
+  
+let livePlans=load("saasLiveV1",[]),suppliers=load("saasSuppliersV1",[]),samples=load("saasSamplesV1",[]);
+function saveModules(){localStorage.setItem("saasLiveV1",JSON.stringify(livePlans));localStorage.setItem("saasSuppliersV1",JSON.stringify(suppliers));localStorage.setItem("saasSamplesV1",JSON.stringify(samples));}
+function copyText(id){const t=$(id);t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>alert("Testo copiato."),()=>document.execCommand("copy"));else document.execCommand("copy");}
+function saveLive(e){e.preventDefault();livePlans.unshift({id:uid(),when:$("liveWhen").value,title:$("liveTitle").value.trim(),items:$("liveItems").value.trim()});e.target.reset();saveModules();renderModules();}
+function saveSupplier(e){e.preventDefault();suppliers.unshift({id:uid(),name:$("supName").value.trim(),cat:$("supCat").value.trim(),note:$("supNote").value.trim()});e.target.reset();saveModules();renderModules();}
+function saveSample(e){e.preventDefault();samples.unshift({id:uid(),name:$("sampleName").value.trim(),status:$("sampleStatus").value,note:$("sampleNote").value.trim()});e.target.reset();saveModules();renderModules();}
+function removeModule(kind,id){if(kind==="live")livePlans=livePlans.filter(x=>x.id!==id);if(kind==="sup")suppliers=suppliers.filter(x=>x.id!==id);if(kind==="sample")samples=samples.filter(x=>x.id!==id);saveModules();renderModules();}
+function renderModules(){
+  if(!$("liveList"))return;
+  $("liveList").innerHTML=table(["Quando","Live","Prodotti","Azioni"],livePlans.map(x=>"<tr><td>"+esc(x.when?x.when.replace("T"," "):"Da fissare")+"</td><td><strong>"+esc(x.title)+"</strong></td><td>"+esc(x.items||"—")+"</td><td><button class=\"btn danger small\" onclick=\"removeModule('live','"+x.id+"')\">Elimina</button></td></tr>"),"Nessuna scaletta live salvata.");
+  $("supplierList").innerHTML=table(["Fornitore","Categoria","Condizioni","Azioni"],suppliers.map(x=>"<tr><td><strong>"+esc(x.name)+"</strong></td><td>"+esc(x.cat||"—")+"</td><td>"+esc(x.note||"Da verificare")+"</td><td><button class=\"btn danger small\" onclick=\"removeModule('sup','"+x.id+"')\">Elimina</button></td></tr>"),"Aggiungi qui nuovi fornitori verificati.");
+  $("sampleList").innerHTML=table(["Campione","Stato","Note","Azioni"],samples.map(x=>"<tr><td><strong>"+esc(x.name)+"</strong></td><td>"+statusPill(x.status)+"</td><td>"+esc(x.note||"—")+"</td><td><button class=\"btn danger small\" onclick=\"removeModule('sample','"+x.id+"')\">Elimina</button></td></tr>"),"Nessun campione registrato.");
+}
+enter();
 }
 function enter(){
   let session=null;try{session=JSON.parse(localStorage.getItem("saasSessionV2")||"null");}catch(e){}
@@ -270,7 +317,7 @@ function enter(){
 }
 function logout(){localStorage.removeItem("saasSessionV2");location.reload();}
 function showView(name,btn){
-  ["home","products","customers","orders","stats","plan","legal"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==name));
+  ["home","products","customers","orders","live","whatsapp","suppliers","samples","stats","plan","legal"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==name));
   document.querySelectorAll(".menu button[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===name));
   window.scrollTo({top:0,behavior:"smooth"});
 }
@@ -320,7 +367,7 @@ function renderAll(){
   $("kSales").textContent=euro(orders.filter(o=>o.status!=="Annullato").reduce((s,o)=>s+Number(o.total||0),0));
   $("homeOrders").innerHTML=ordersHtml(orders.slice(0,4),false);
   $("orderTable").innerHTML=ordersHtml(orders,true);
-  renderProducts();renderCustomers();renderStats();
+  renderProducts();renderCustomers();renderStats();renderModules();
   const msg=products.length?("Catalogo locale: "+products.length+" prodotti salvati · fonte index.html ("+catalogCount+" prodotti)."):"Catalogo non ancora importato: tocca Importa per leggere i 476 prodotti da index.html.";
   $("importStatus").textContent=msg;$("importStatus2").textContent=msg;
 }
@@ -400,6 +447,20 @@ function importData(){
 function resetDemo(){
   if(!confirm("Azzerare prodotti, clienti e ordini demo salvati in questo browser?"))return;
   products=[];customers=[];orders=[];catalogCount=476;renderAll();alert("Dati demo azzerati. Puoi reimportare i 476 prodotti da index.html.");
+}
+
+let livePlans=load("saasLiveV1",[]),suppliers=load("saasSuppliersV1",[]),samples=load("saasSamplesV1",[]);
+function saveModules(){localStorage.setItem("saasLiveV1",JSON.stringify(livePlans));localStorage.setItem("saasSuppliersV1",JSON.stringify(suppliers));localStorage.setItem("saasSamplesV1",JSON.stringify(samples));}
+function copyText(id){const t=$(id);t.select();if(navigator.clipboard)navigator.clipboard.writeText(t.value).then(()=>alert("Testo copiato."),()=>document.execCommand("copy"));else document.execCommand("copy");}
+function saveLive(e){e.preventDefault();livePlans.unshift({id:uid(),when:$("liveWhen").value,title:$("liveTitle").value.trim(),items:$("liveItems").value.trim()});e.target.reset();saveModules();renderModules();}
+function saveSupplier(e){e.preventDefault();suppliers.unshift({id:uid(),name:$("supName").value.trim(),cat:$("supCat").value.trim(),note:$("supNote").value.trim()});e.target.reset();saveModules();renderModules();}
+function saveSample(e){e.preventDefault();samples.unshift({id:uid(),name:$("sampleName").value.trim(),status:$("sampleStatus").value,note:$("sampleNote").value.trim()});e.target.reset();saveModules();renderModules();}
+function removeModule(kind,id){if(kind==="live")livePlans=livePlans.filter(x=>x.id!==id);if(kind==="sup")suppliers=suppliers.filter(x=>x.id!==id);if(kind==="sample")samples=samples.filter(x=>x.id!==id);saveModules();renderModules();}
+function renderModules(){
+  if(!$("liveList"))return;
+  $("liveList").innerHTML=table(["Quando","Live","Prodotti","Azioni"],livePlans.map(x=>"<tr><td>"+esc(x.when?x.when.replace("T"," "):"Da fissare")+"</td><td><strong>"+esc(x.title)+"</strong></td><td>"+esc(x.items||"—")+"</td><td><button class=\"btn danger small\" onclick=\"removeModule('live','"+x.id+"')\">Elimina</button></td></tr>"),"Nessuna scaletta live salvata.");
+  $("supplierList").innerHTML=table(["Fornitore","Categoria","Condizioni","Azioni"],suppliers.map(x=>"<tr><td><strong>"+esc(x.name)+"</strong></td><td>"+esc(x.cat||"—")+"</td><td>"+esc(x.note||"Da verificare")+"</td><td><button class=\"btn danger small\" onclick=\"removeModule('sup','"+x.id+"')\">Elimina</button></td></tr>"),"Aggiungi qui nuovi fornitori verificati.");
+  $("sampleList").innerHTML=table(["Campione","Stato","Note","Azioni"],samples.map(x=>"<tr><td><strong>"+esc(x.name)+"</strong></td><td>"+statusPill(x.status)+"</td><td>"+esc(x.note||"—")+"</td><td><button class=\"btn danger small\" onclick=\"removeModule('sample','"+x.id+"')\">Elimina</button></td></tr>"),"Nessun campione registrato.");
 }
 enter();
 </script>
